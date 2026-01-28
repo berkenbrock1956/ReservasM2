@@ -1,0 +1,4211 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="IM2_192.png"> <!-- ou IM3_192.png para modelo 3-->
+<meta name="theme-color" content="#3a7ca5">
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gerenciamento de Reservas - Cachoeira do Bom Jesus</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Inter', sans-serif;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    min-height: 100vh;
+    color: #333;
+}
+
+.container {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 20px;
+}
+
+.header {
+    background: rgba(255, 255, 255, 0.95);
+    backdrop-filter: blur(10px);
+    border-radius: 20px;
+    padding: 30px;
+    margin-bottom: 30px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+}
+
+.header-content h1 {
+    font-size: 2.5rem;
+    font-weight: 700;
+    color: #2d3748;
+    margin-bottom: 8px;
+}
+
+.header-content h1 i {
+    color: #4299e1;
+    margin-right: 15px;
+}
+
+.subtitle {
+    font-size: 1.1rem;
+    color: #718096;
+    font-weight: 400;
+}
+
+.header-actions {
+    display: flex;
+    gap: 15px;
+    flex-wrap: wrap;
+}
+
+.btn {
+    padding: 12px 24px;
+    border: none;
+    border-radius: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 0.95rem;
+}
+
+.btn-primary {
+    background: linear-gradient(135deg, #4299e1, #3182ce);
+    color: white;
+}
+
+.btn-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 25px rgba(66, 153, 225, 0.4);
+}
+
+.btn-secondary {
+    background: #e2e8f0;
+    color: #4a5568;
+}
+
+.btn-secondary:hover {
+    background: #cbd5e0;
+    transform: translateY(-2px);
+}
+
+.stats-bar {
+    background: rgba(255, 255, 255, 0.9);
+    backdrop-filter: blur(10px);
+    border-radius: 15px;
+    padding: 20px;
+    margin-bottom: 30px;
+    display: flex;
+    justify-content: space-around;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.08);
+}
+
+.stat-item {
+    text-align: center;
+}
+
+.stat-label {
+    display: block;
+    font-size: 0.9rem;
+    color: #718096;
+    margin-bottom: 5px;
+}
+
+.stat-value {
+    display: block;
+    font-size: 1.8rem;
+    font-weight: 700;
+    color: #2d3748;
+}
+
+.units-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+    gap: 25px;
+    margin-bottom: 30px;
+    align-items: start;
+}
+
+.unit-card {
+    background: rgba(255, 255, 255, 0.95);
+    backdrop-filter: blur(10px);
+    border-radius: 20px;
+    padding: 25px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+    transition: transform 0.3s ease;
+    min-height: 500px;
+}
+
+.unit-card:hover {
+    transform: translateY(-5px);
+}
+
+.unit-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+    padding-bottom: 15px;
+    border-bottom: 2px solid #e2e8f0;
+}
+
+.unit-header h2 {
+    font-size: 1.5rem;
+    color: #2d3748;
+    font-weight: 600;
+}
+
+.unit-header h2 i {
+    color: #4299e1;
+    margin-right: 10px;
+}
+
+.calendar-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 15px;
+}
+
+.nav-btn {
+    background: #e2e8f0;
+    border: none;
+    border-radius: 8px;
+    width: 35px;
+    height: 35px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.nav-btn:hover {
+    background: #cbd5e0;
+    transform: scale(1.1);
+}
+
+.month-year {
+    font-size: 1rem;
+    font-weight: 600;
+    color: #2d3748;
+    text-align: center;
+}
+
+.calendar {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 2px;
+    background: #e2e8f0;
+    border-radius: 12px;
+    padding: 5px;
+}
+
+.calendar-day {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: white;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    font-weight: 500;
+    min-height: 48px;
+    font-size: 0.9rem;
+    padding: 8px 5px;
+    position: relative;
+}
+
+.calendar-day:hover {
+    transform: scale(1.08);
+    z-index: 10;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+}
+
+.calendar-day.header {
+    background: #4a5568;
+    color: white;
+    font-weight: 600;
+    cursor: default;
+}
+
+.calendar-day.header:hover {
+    transform: none;
+}
+
+.calendar-day.other-month {
+    color: #cbd5e0;
+    background: #f7fafc;
+}
+
+.calendar-day.checkin {
+    background: linear-gradient(135deg, #48bb78, #38a169);
+    color: white;
+}
+
+.calendar-day.checkout {
+    background: linear-gradient(135deg, #ed8936, #dd6b20);
+    color: white;
+}
+
+.calendar-day.overlap {
+    background: linear-gradient(135deg, #9f7aea, #805ad5);
+    color: white;
+}
+
+.calendar-day.occupied {
+    background: linear-gradient(135deg, #4299e1, #3182ce);
+    color: white;
+}
+
+.legend {
+    background: rgba(255, 255, 255, 0.9);
+    backdrop-filter: blur(10px);
+    border-radius: 15px;
+    padding: 20px;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.08);
+}
+
+.legend h3 {
+    margin-bottom: 15px;
+    color: #2d3748;
+    font-weight: 600;
+}
+
+.legend-items {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+}
+
+.legend-item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.legend-color {
+    width: 20px;
+    height: 20px;
+    border-radius: 6px;
+}
+
+.legend-color.checkin {
+    background: linear-gradient(135deg, #48bb78, #38a169);
+}
+
+.legend-color.checkout {
+    background: linear-gradient(135deg, #ed8936, #dd6b20);
+}
+
+.legend-color.overlap {
+    background: linear-gradient(135deg, #9f7aea, #805ad5);
+}
+
+.legend-color.occupied {
+    background: linear-gradient(135deg, #4299e1, #3182ce);
+}
+
+.modal {
+    display: none;
+    position: fixed;
+    z-index: 1000;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.5);
+    backdrop-filter: blur(5px);
+    overflow-y: auto;
+    padding: 20px 0;
+}
+
+.modal-content {
+    background: white;
+    margin: 20px auto;
+    padding: 0;
+    border-radius: 20px;
+    width: 90%;
+    max-width: 500px;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    max-height: calc(100vh - 40px);
+}
+
+.modal-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 25px 30px;
+    border-bottom: 1px solid #e2e8f0;
+}
+
+.modal-header h2 {
+    color: #2d3748;
+    font-weight: 600;
+}
+
+.close-btn {
+    background: none;
+    border: none;
+    font-size: 2rem;
+    cursor: pointer;
+    color: #718096;
+    transition: color 0.3s ease;
+}
+
+.close-btn:hover {
+    color: #e53e3e;
+}
+
+#reservationForm, #editClientForm {
+    padding: 30px;
+    overflow-y: auto;
+    max-height: calc(100vh - 180px);
+}
+
+.form-group {
+    margin-bottom: 20px;
+}
+
+.form-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 15px;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: 500;
+    color: #2d3748;
+}
+
+.form-group input, .form-group select {
+    width: 100%;
+    padding: 12px 15px;
+    border: 2px solid #e2e8f0;
+    border-radius: 10px;
+    font-size: 1rem;
+}
+
+.form-group input:focus, .form-group select:focus {
+    outline: none;
+    border-color: #4299e1;
+    box-shadow: 0 0 0 3px rgba(66, 153, 225, 0.1);
+}
+
+.form-actions {
+    display: flex;
+    gap: 15px;
+    justify-content: flex-end;
+    margin-top: 30px;
+    padding-top: 20px;
+    border-top: 1px solid #e2e8f0;
+}
+
+.tooltip {
+    position: absolute;
+    background: #ffffff;
+    color: #333333;
+    padding: 0;
+    border-radius: 12px;
+    font-size: 0.9rem;
+    pointer-events: auto;
+    z-index: 99999;
+    display: none;
+    max-width: 350px;
+    min-width: 280px;
+    box-shadow: 0 8px 30px rgba(0,0,0,0.25);
+    line-height: 1.5;
+    border: 2px solid #e0e0e0;
+}
+
+.tooltip strong {
+    display: block;
+    margin-bottom: 5px;
+    font-size: 1rem;
+    color: #333;
+}
+
+.reservations-list-section {
+    background: rgba(255, 255, 255, 0.95);
+    backdrop-filter: blur(10px);
+    border-radius: 20px;
+    padding: 25px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+    margin-top: 30px;
+}
+
+.reservations-list-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+}
+
+.reservations-list-header h2 {
+    font-size: 1.8rem;
+    color: #2d3748;
+    font-weight: 700;
+}
+
+.reservations-list-header h2 i {
+    color: #4299e1;
+    margin-right: 10px;
+}
+
+.filter-controls {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+}
+
+.filter-controls select {
+    padding: 8px 12px;
+    border: 1px solid #cbd5e0;
+    border-radius: 8px;
+}
+
+.reservations-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 15px;
+}
+
+.reservations-table th, .reservations-table td {
+    padding: 12px 15px;
+    text-align: left;
+    border-bottom: 1px solid #edf2f7;
+}
+
+.reservations-table th {
+    background-color: #f7fafc;
+    color: #4a5568;
+    font-weight: 600;
+    text-transform: uppercase;
+    font-size: 0.85rem;
+}
+
+.reservations-table tbody tr:hover {
+    background-color: #f0f4f8;
+}
+
+.btn-action {
+    background: none;
+    border: none;
+    cursor: pointer;
+    font-size: 1.1rem;
+    margin: 0 5px;
+}
+
+.btn-action.edit {
+    color: #4299e1;
+}
+
+.btn-action.whatsapp {
+    color: #25d366;
+}
+
+.btn-action.delete {
+    color: #e53e3e;
+}
+
+.search-box {
+    margin-bottom: 20px;
+    display: flex;
+    gap: 10px;
+    align-items: center;
+}
+
+.search-box input {
+    flex: 1;
+    padding: 10px;
+    border: 2px solid #e2e8f0;
+    border-radius: 8px;
+}
+
+@media (max-width: 768px) {
+    .container {
+        padding: 10px;
+    }
+
+    .header {
+        flex-direction: column;
+        align-items: stretch;
+        padding: 20px 15px;
+        gap: 15px;
+    }
+
+    .header-content h1 {
+        font-size: 1.4rem;
+        text-align: center;
+    }
+
+    .header-content h1 i {
+        font-size: 1.2rem;
+    }
+
+    .subtitle {
+        font-size: 0.85rem;
+        text-align: center;
+    }
+
+    .header-actions {
+        flex-direction: column;
+        width: 100%;
+        gap: 10px;
+    }
+
+    .header-actions .btn {
+        width: 100%;
+        justify-content: center;
+        padding: 14px 20px;
+        font-size: 0.95rem;
+    }
+
+    .stats-bar {
+        flex-direction: column;
+        gap: 15px;
+        padding: 15px;
+    }
+
+    .stat-item {
+        width: 100%;
+        padding: 15px;
+        background: white;
+        border-radius: 10px;
+        box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+    }
+
+    .stat-label {
+        font-size: 0.85rem;
+    }
+
+    .stat-value {
+        font-size: 2rem;
+    }
+
+    .units-container {
+        grid-template-columns: 1fr;
+        gap: 20px;
+    }
+
+    .unit-card {
+        min-height: auto;
+        padding: 20px 15px;
+    }
+
+    .unit-header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 8px;
+    }
+
+    .unit-header h2 {
+        font-size: 1.3rem;
+    }
+
+    .calendar {
+        gap: 3px;
+        padding: 5px;
+    }
+
+    .calendar-day {
+        font-size: 0.8rem;
+        min-height: 52px;
+        padding: 10px 6px;
+    }
+
+    .calendar-day.header {
+        font-size: 0.7rem;
+        min-height: 35px;
+    }
+
+    .legend {
+        padding: 15px;
+    }
+
+    .legend h3 {
+        font-size: 1rem;
+        margin-bottom: 12px;
+    }
+
+    .legend-items {
+        flex-direction: column;
+        gap: 10px;
+    }
+
+    .legend-item {
+        font-size: 0.9rem;
+    }
+
+    .modal {
+        padding: 0;
+    }
+
+    .modal-content {
+        width: 100%;
+        max-width: 100vw;
+        margin: 0;
+        border-radius: 0;
+        max-height: 100vh;
+        min-height: 100vh;
+    }
+
+    .modal-header {
+        padding: 20px 15px;
+        position: sticky;
+        top: 0;
+        background: white;
+        z-index: 10;
+    }
+
+    .modal-header h2 {
+        font-size: 1.2rem;
+    }
+
+    .close-btn {
+        font-size: 1.8rem;
+        min-width: 44px;
+        min-height: 44px;
+    }
+
+    #reservationForm, #editClientForm {
+        padding: 20px 15px;
+        max-height: none;
+        overflow-y: visible;
+    }
+
+    .form-row {
+        grid-template-columns: 1fr;
+        gap: 0;
+    }
+
+    .form-group {
+        margin-bottom: 15px;
+    }
+
+    .form-group label {
+        font-size: 0.95rem;
+        font-weight: 600;
+    }
+
+    .form-group input, .form-group select {
+        font-size: 16px;
+        padding: 14px 15px;
+        border-radius: 8px;
+    }
+
+    .form-actions {
+        flex-direction: column;
+        gap: 10px;
+        position: sticky;
+        bottom: 0;
+        background: white;
+        padding: 15px;
+        margin: 0 -15px -20px;
+        border-top: 2px solid #e2e8f0;
+    }
+
+    .form-actions .btn {
+        width: 100%;
+        padding: 14px;
+        font-size: 1rem;
+    }
+
+    .reservations-list-section {
+        padding: 20px 15px;
+        margin-top: 20px;
+    }
+
+    .reservations-list-header {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 15px;
+    }
+
+    .reservations-list-header h2 {
+        font-size: 1.3rem;
+    }
+
+    .filter-controls {
+        flex-direction: column;
+        width: 100%;
+        gap: 10px;
+    }
+
+    .filter-controls select,
+    .filter-controls button {
+        width: 100%;
+        padding: 12px;
+        font-size: 0.95rem;
+    }
+
+    /* Tabela responsiva - formato card */
+    .reservations-table,
+    .reservations-table thead,
+    .reservations-table tbody,
+    .reservations-table th,
+    .reservations-table td,
+    .reservations-table tr {
+        display: block;
+    }
+
+    .reservations-table thead tr {
+        position: absolute;
+        top: -9999px;
+        left: -9999px;
+    }
+
+    .reservations-table tr {
+        margin-bottom: 15px;
+        border: 1px solid #e2e8f0;
+        border-radius: 12px;
+        padding: 15px;
+        background: white;
+        box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+    }
+
+    .reservations-table td {
+        border: none;
+        border-bottom: 1px solid #f7fafc;
+        padding: 12px 0;
+        text-align: left;
+        position: relative;
+        padding-left: 50%;
+        min-height: 44px;
+        display: flex;
+        align-items: center;
+        font-size: 0.9rem;
+    }
+
+    .reservations-table td:before {
+        content: attr(data-label);
+        position: absolute;
+        left: 0;
+        width: 45%;
+        padding-right: 10px;
+        font-weight: 600;
+        color: #4a5568;
+        text-align: left;
+        font-size: 0.85rem;
+    }
+
+    .reservations-table td:last-child {
+        text-align: center;
+        padding-left: 0;
+        padding-top: 15px;
+        display: flex;
+        justify-content: center;
+        gap: 20px;
+        border-bottom: none;
+        border-top: 2px solid #e2e8f0;
+        margin-top: 10px;
+    }
+
+    .reservations-table td:last-child:before {
+        display: none;
+    }
+
+    .btn-action {
+        font-size: 1.4rem;
+        padding: 10px;
+        min-width: 50px;
+        min-height: 50px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background: #f7fafc;
+        border-radius: 8px;
+    }
+
+    .btn-action.edit {
+        background: #e6f2ff;
+    }
+
+    .btn-action.whatsapp {
+        background: #d4f4dd;
+    }
+
+    .btn-action.delete {
+        background: #ffe5e5;
+    }
+
+    .search-box {
+        flex-direction: column;
+        gap: 10px;
+    }
+
+    .search-box input {
+        width: 100%;
+        padding: 14px;
+        font-size: 16px;
+    }
+
+    .search-box button {
+        width: 100%;
+        padding: 14px;
+    }
+
+    /* Dashboard responsivo */
+    #dashboardContent {
+        padding: 15px !important;
+    }
+
+    #dashboardContent > div[style*="grid"] {
+        grid-template-columns: 1fr !important;
+        gap: 15px !important;
+    }
+
+    #dashboardContent h3 {
+        font-size: 1.1rem !important;
+        padding: 10px 0 !important;
+    }
+
+    #dashboardContent h4 {
+        font-size: 1rem !important;
+    }
+
+    #dashboardContent button {
+        float: none !important;
+        width: 100%;
+        margin-top: 10px;
+    }
+
+    .tooltip {
+        font-size: 0.85rem;
+        padding: 0;
+        max-width: 300px;
+        min-width: 260px;
+    }
+
+    /* Melhorar cliques em áreas pequenas */
+    .nav-btn {
+        width: 44px;
+        height: 44px;
+        font-size: 1rem;
+    }
+
+    .month-year {
+        font-size: 0.95rem;
+        padding: 0 10px;
+    }
+
+    /* Espaçamento geral */
+    .unit-card {
+        margin-bottom: 15px;
+    }
+
+    /* Melhorar visualização dos calendários */
+    .calendar-header {
+        margin-bottom: 12px;
+    }
+
+    /* Cliente modal em mobile */
+    #clientsTableBody td {
+        padding-left: 45% !important;
+    }
+
+    #clientsTableBody td:before {
+        width: 40% !important;
+    }
+}
+
+@media (max-width: 480px) {
+    .header-content h1 {
+        font-size: 1.2rem;
+    }
+
+    .subtitle {
+        font-size: 0.75rem;
+    }
+
+    .calendar-day {
+        font-size: 0.7rem;
+        min-height: 42px;
+    }
+
+    .calendar-day.header {
+        font-size: 0.65rem;
+    }
+
+    .stat-value {
+        font-size: 1.8rem;
+    }
+
+    .unit-header h2 {
+        font-size: 1.2rem;
+    }
+
+    .reservations-list-header h2 {
+        font-size: 1.2rem;
+    }
+
+    .modal-header h2 {
+        font-size: 1.1rem;
+    }
+
+    .btn-action {
+        font-size: 1.3rem;
+        min-width: 46px;
+        min-height: 46px;
+    }
+
+    .form-group input, .form-group select {
+        font-size: 16px;
+        padding: 12px;
+    }
+}
+
+/* Melhorias gerais para touch */
+@media (hover: none) and (pointer: coarse) {
+    .btn, .nav-btn, .calendar-day, .btn-action {
+        cursor: pointer;
+        -webkit-tap-highlight-color: rgba(66, 153, 225, 0.2);
+    }
+
+    .calendar-day:active {
+        transform: scale(0.95);
+    }
+
+    .btn:active, .nav-btn:active {
+        transform: scale(0.98);
+    }
+}
+    
+/* Animações para notificações */
+@keyframes slideIn {
+    from {
+        transform: translateX(400px);
+        opacity: 0;
+    }
+    to {
+        transform: translateX(0);
+        opacity: 1;
+    }
+}
+
+@keyframes slideOut {
+    from {
+        transform: translateX(0);
+        opacity: 1;
+    }
+    to {
+        transform: translateX(400px);
+        opacity: 0;
+    }
+}
+
+/* ==================== MODAL DE SEGURANÇA/LOGIN ==================== */
+.security-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    z-index: 999999;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.security-modal {
+    background: white;
+    border-radius: 20px;
+    padding: 40px;
+    max-width: 450px;
+    width: 90%;
+    box-shadow: 0 25px 50px rgba(0, 0, 0, 0.3);
+    text-align: center;
+}
+
+.security-modal h2 {
+    color: #2d3748;
+    margin-bottom: 10px;
+    font-size: 1.8rem;
+}
+
+.security-modal .subtitle {
+    color: #718096;
+    margin-bottom: 30px;
+    font-size: 0.95rem;
+}
+
+.security-modal .icon-lock {
+    font-size: 4rem;
+    color: #667eea;
+    margin-bottom: 20px;
+}
+
+.security-modal input[type="password"] {
+    width: 100%;
+    padding: 15px 20px;
+    border: 2px solid #e2e8f0;
+    border-radius: 10px;
+    font-size: 1.1rem;
+    margin-bottom: 15px;
+    transition: border-color 0.3s;
+}
+
+.security-modal input[type="password"]:focus {
+    outline: none;
+    border-color: #667eea;
+}
+
+.security-modal .btn-unlock {
+    width: 100%;
+    padding: 15px;
+    background: linear-gradient(135deg, #667eea, #764ba2);
+    color: white;
+    border: none;
+    border-radius: 10px;
+    font-size: 1.1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.security-modal .btn-unlock:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 5px 20px rgba(102, 126, 234, 0.4);
+}
+
+.security-modal .error-msg {
+    color: #e53e3e;
+    margin-top: 15px;
+    font-size: 0.9rem;
+    display: none;
+}
+
+.security-modal .hint {
+    color: #a0aec0;
+    font-size: 0.85rem;
+    margin-top: 20px;
+}
+
+.security-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: linear-gradient(135deg, #48bb78, #38a169);
+    color: white;
+    padding: 6px 12px;
+    border-radius: 20px;
+    font-size: 0.8rem;
+    font-weight: 600;
+    margin-left: 10px;
+}
+
+.security-badge i {
+    font-size: 0.75rem;
+}
+
+.backup-indicator {
+    position: fixed;
+    bottom: 20px;
+    left: 20px;
+    background: rgba(255, 255, 255, 0.95);
+    padding: 12px 20px;
+    border-radius: 10px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 0.85rem;
+    z-index: 1000;
+    transition: opacity 0.3s;
+}
+
+.backup-indicator.success {
+    border-left: 4px solid #48bb78;
+}
+
+.backup-indicator.info {
+    border-left: 4px solid #4299e1;
+}
+
+.btn-change-password {
+    background: #edf2f7;
+    color: #4a5568;
+    border: none;
+    padding: 8px 15px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 0.85rem;
+    transition: background 0.2s;
+}
+
+.btn-change-password:hover {
+    background: #e2e8f0;
+}
+</style>
+
+
+</head>
+<body>
+    <!-- Modal de Segurança/Login -->
+    <div id="securityOverlay" class="security-overlay">
+        <div class="security-modal">
+            <div class="icon-lock"><i class="fas fa-lock"></i></div>
+            <h2>Sistema Protegido</h2>
+            <p class="subtitle" id="securitySubtitle">Digite sua senha para acessar as reservas</p>
+            
+            <div id="loginForm">
+                <input type="password" id="passwordInput" placeholder="Digite sua senha" onkeypress="if(event.key==='Enter') unlockSystem()">
+                <button class="btn-unlock" onclick="unlockSystem()">
+                    <i class="fas fa-unlock-alt"></i> Desbloquear
+                </button>
+                <p class="error-msg" id="errorMsg">Senha incorreta. Tente novamente.</p>
+                <p class="hint" id="loginHint">Primeira vez? Clique em "Desbloquear" para criar sua senha.</p>
+            </div>
+            
+            <div id="setupForm" style="display: none;">
+                <input type="password" id="newPasswordInput" placeholder="Crie uma senha (mín. 4 caracteres)">
+                <input type="password" id="confirmPasswordInput" placeholder="Confirme a senha" style="margin-top: 10px;" onkeypress="if(event.key==='Enter') setupPassword()">
+                <button class="btn-unlock" onclick="setupPassword()" style="margin-top: 15px;">
+                    <i class="fas fa-shield-alt"></i> Criar Senha e Proteger Dados
+                </button>
+                <p class="error-msg" id="setupErrorMsg">As senhas não coincidem ou são muito curtas.</p>
+                <p class="hint">Esta senha será usada para criptografar seus dados.<br><strong>IMPORTANTE:</strong> Guarde bem, pois não pode ser recuperada!</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="container" id="mainContainer" style="display: none;">
+        <header class="header">
+            <div class="header-content">
+                <h1><i class="fas fa-umbrella-beach"></i> Reservas Cachoeira do Bom Jesus <span class="security-badge"><i class="fas fa-shield-alt"></i> Protegido</span></h1>
+                <p class="subtitle">Temporada Verão 2025/2026 • Novembro 2025 - Maio 2026</p>
+            </div>
+            <div class="header-actions">
+                <button class="btn btn-primary" onclick="showDashboard()"><i class="fas fa-chart-line"></i> Dashboard</button>
+                <button class="btn btn-secondary" onclick="showFaxinasList()"><i class="fas fa-broom"></i> Faxinas</button>
+                <button class="btn btn-secondary" onclick="showClientsManager()"><i class="fas fa-users"></i> Clientes</button>
+                <button class="btn btn-secondary" onclick="document.getElementById('fileImportInput').click()"><i class="fas fa-upload"></i> Importar</button>
+                <input type="file" id="fileImportInput" accept=".json" style="display: none;">
+                <button class="btn btn-secondary" onclick="exportData()"><i class="fas fa-download"></i> Exportar</button>
+                <button class="btn btn-secondary" onclick="BackupManager.createAutoBackup()"><i class="fas fa-cloud-download-alt"></i> Backup</button>
+                <button class="btn-change-password" onclick="changePassword()"><i class="fas fa-key"></i> Alterar Senha</button>
+                <button class="btn btn-secondary" onclick="clearAllData()" style="background: #fed7d7; color: #c53030;"><i class="fas fa-trash-alt"></i> Limpar Tudo</button>
+            </div>
+        </header>
+
+        <div class="stats-bar">
+            <div class="stat-item">
+                <span class="stat-label">Total de Reservas</span>
+                <span class="stat-value" id="totalReservations">0</span>
+            </div>
+            <div class="stat-item">
+                <span class="stat-label">Dias Ocupados</span>
+                <span class="stat-value" id="occupiedDays">0</span>
+            </div>
+            <div class="stat-item">
+                <span class="stat-label">Taxa de Ocupação</span>
+                <span class="stat-value" id="occupancyRate">0%</span>
+            </div>
+        </div>
+
+        <div class="units-container">
+            <div class="unit-card">
+                <div class="unit-header">
+                    <h2><i class="fas fa-home"></i> Unidade 01</h2>
+                    <div><span id="un01-reservations">0 reservas</span></div>
+                </div>
+                <button class="btn btn-primary" style="width: 100%; margin-bottom: 15px;" onclick="openNewReservation('UN01')">
+                    <i class="fas fa-plus"></i> Nova Reserva UN01
+                </button>
+                <div class="calendar-header">
+                    <button class="nav-btn" onclick="previousMonth('UN01')"><i class="fas fa-chevron-left"></i></button>
+                    <h3 class="month-year" id="monthYear-UN01">Novembro 2025</h3>
+                    <button class="nav-btn" onclick="nextMonth('UN01')"><i class="fas fa-chevron-right"></i></button>
+                </div>
+                <div class="calendar" id="calendar-UN01"></div>
+            </div>
+
+            <div class="unit-card">
+                <div class="unit-header">
+                    <h2><i class="fas fa-home"></i> Unidade 02</h2>
+                    <div><span id="un02-reservations">0 reservas</span></div>
+                </div>
+                <button class="btn btn-primary" style="width: 100%; margin-bottom: 15px;" onclick="openNewReservation('UN02')">
+                    <i class="fas fa-plus"></i> Nova Reserva UN02
+                </button>
+                <div class="calendar-header">
+                    <button class="nav-btn" onclick="previousMonth('UN02')"><i class="fas fa-chevron-left"></i></button>
+                    <h3 class="month-year" id="monthYear-UN02">Novembro 2025</h3>
+                    <button class="nav-btn" onclick="nextMonth('UN02')"><i class="fas fa-chevron-right"></i></button>
+                </div>
+                <div class="calendar" id="calendar-UN02"></div>
+            </div>
+
+            <div class="unit-card">
+                <div class="unit-header">
+                    <h2><i class="fas fa-home"></i> Unidade 03</h2>
+                    <div><span id="un03-reservations">0 reservas</span></div>
+                </div>
+                <button class="btn btn-primary" style="width: 100%; margin-bottom: 15px;" onclick="openNewReservation('UN03')">
+                    <i class="fas fa-plus"></i> Nova Reserva UN03
+                </button>
+                <div class="calendar-header">
+                    <button class="nav-btn" onclick="previousMonth('UN03')"><i class="fas fa-chevron-left"></i></button>
+                    <h3 class="month-year" id="monthYear-UN03">Novembro 2025</h3>
+                    <button class="nav-btn" onclick="nextMonth('UN03')"><i class="fas fa-chevron-right"></i></button>
+                </div>
+                <div class="calendar" id="calendar-UN03"></div>
+            </div>
+        </div>
+
+        <div class="reservations-list-section">
+            <div class="reservations-list-header">
+                <h2><i class="fas fa-list-alt"></i> Lista de Reservas</h2>
+                <div class="filter-controls">
+                    <button class="btn btn-secondary" onclick="generateReport()"><i class="fas fa-file-alt"></i> Relatório</button>
+                    <select id="filterUnit" onchange="updateReservationsList()">
+                        <option value="">Todas as Unidades</option>
+                        <option value="UN01">Unidade 01</option>
+                        <option value="UN02">Unidade 02</option>
+                        <option value="UN03">Unidade 03</option>
+                    </select>
+                </div>
+            </div>
+            <table class="reservations-table">
+                <thead>
+                    <tr>
+                        <th>Cliente</th>
+                        <th>WhatsApp</th>
+                        <th>Unidade</th>
+                        <th>Check-in</th>
+                        <th>Check-out</th>
+                        <th>Diárias</th>
+                        <th>Status</th>
+                        <th>Sinal</th>
+                        <th>Valor</th>
+                        <th>Obs.</th>
+                        <th>Ações</th>
+                    </tr>
+                </thead>
+                <tbody id="reservationsTableBody"></tbody>
+            </table>
+        </div>
+
+        <div class="legend">
+            <h3>Legenda:</h3>
+            <div class="legend-items">
+                <div class="legend-item"><span class="legend-color checkin"></span> Check-in</div>
+                <div class="legend-item"><span class="legend-color checkout"></span> Check-out</div>
+                <div class="legend-item"><span class="legend-color overlap"></span> Check-in/out</div>
+                <div class="legend-item"><span class="legend-color occupied"></span> Ocupado</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal Reserva -->
+    <div class="modal" id="reservationModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 id="modalTitle">Nova Reserva</h2>
+                <button class="close-btn" onclick="closeModal()">&times;</button>
+            </div>
+            <form id="reservationForm" onsubmit="saveReservation(event)">
+                <div class="form-group">
+                    <label>Nome do Cliente: *</label>
+                    <input type="text" id="clientName" required list="clientNameList">
+                    <datalist id="clientNameList"></datalist>
+                </div>
+                <div class="form-group">
+                    <label>WhatsApp: *</label>
+                    <input type="text" id="whatsapp" placeholder="5548999999999" required>
+                </div>
+                <div class="form-group">
+                    <label>País: *</label>
+                    <select id="country" required>
+                        <option value="">Selecione</option>
+                        <option value="BR">Brasil (BR)</option>
+                        <option value="AR">Argentina (AR)</option>
+                        <option value="UY">Uruguai (UY)</option>
+                        <option value="PY">Paraguai (PY)</option>
+                        <option value="CL">Chile (CL)</option>
+                        <option value="PT">Portugal (PT)</option>
+                        <option value="US">Estados Unidos (US)</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Unidade: *</label>
+                    <select id="unit" required>
+                        <option value="">Selecione</option>
+                        <option value="UN01">Unidade 01</option>
+                        <option value="UN02">Unidade 02</option>
+                        <option value="UN03">Unidade 03</option>
+                    </select>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Check-in: *</label>
+                        <input type="date" id="checkinDate" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Check-out: *</label>
+                        <input type="date" id="checkoutDate" required>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label>Status: *</label>
+                    <select id="status" required>
+                        <option value="Resv">Reservado</option>
+                        <option value="Conf">Confirmado</option>
+                        <option value="Canc">Cancelado</option>
+                    </select>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Valor Devido (R$):</label>
+                        <input type="number" id="valorDevido" step="0.01" value="0">
+                    </div>
+                    <div class="form-group">
+                        <label>Valor Pago (R$):</label>
+                        <input type="number" id="valorPago" step="0.01" value="0">
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label>Data do Pagamento do Sinal:</label>
+                    <input type="date" id="dataSinal">
+                </div>
+                <div class="form-group">
+                    <label>Observações:</label>
+                    <textarea id="observacoes" rows="3" placeholder="Anotações sobre a reserva (ex: horário de chegada, pedidos especiais, etc.)" style="width: 100%; padding: 12px 15px; border: 2px solid #e2e8f0; border-radius: 10px; font-size: 1rem; font-family: inherit; resize: vertical;"></textarea>
+                </div>
+                <div class="form-actions">
+                    <button type="button" class="btn btn-secondary" onclick="closeModal()">Cancelar</button>
+                    <button type="submit" class="btn btn-primary">Salvar</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Modal Dashboard -->
+    <div class="modal" id="dashboardModal">
+        <div class="modal-content" style="max-width: 1200px;">
+            <div class="modal-header">
+                <h2><i class="fas fa-chart-line"></i> Dashboard</h2>
+                <button class="close-btn" onclick="closeDashboard()">&times;</button>
+            </div>
+            <div id="dashboardContent" style="padding: 30px; max-height: 70vh; overflow-y: auto;"></div>
+        </div>
+    </div>
+
+    <!-- Modal Clientes -->
+    <div class="modal" id="clientsModal">
+        <div class="modal-content" style="max-width: 900px;">
+            <div class="modal-header">
+                <h2><i class="fas fa-users"></i> Gerenciar Clientes</h2>
+                <button class="close-btn" onclick="closeClientsManager()">&times;</button>
+            </div>
+            <div style="padding: 30px; max-height: 70vh; overflow-y: auto;">
+                <div class="search-box">
+                    <input type="text" id="searchClients" placeholder="🔍 Buscar cliente...">
+                    <button class="btn btn-primary" onclick="addNewClient()"><i class="fas fa-plus"></i> Novo</button>
+	                    <button class="btn btn-secondary" onclick="exportClients()"><i class="fas fa-download"></i> Exportar</button>
+	                    <button class="btn btn-secondary" onclick="document.getElementById('fileImportClientsInput').click()"><i class="fas fa-upload"></i> Importar TXT</button>
+	                    <input type="file" id="fileImportClientsInput" accept=".txt" style="display: none;">
+                </div>
+                <table class="reservations-table">
+                    <thead>
+                        <tr>
+                            <th>Nome</th>
+                            <th>WhatsApp</th>
+                            <th>País</th>
+                            <th>Ações</th>
+                        </tr>
+                    </thead>
+                    <tbody id="clientsTableBody"></tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal Editar Cliente -->
+    <div class="modal" id="editClientModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 id="editClientTitle">Editar Cliente</h2>
+                <button class="close-btn" onclick="closeEditClientModal()">&times;</button>
+            </div>
+            <form id="editClientForm" onsubmit="saveClient(event)">
+                <div class="form-group">
+                    <label>Nome: *</label>
+                    <input type="text" id="editClientName" required>
+                </div>
+                <div class="form-group">
+                    <label>WhatsApp: *</label>
+                    <input type="text" id="editClientWhatsapp" required>
+                </div>
+                <div class="form-group">
+                    <label>País: *</label>
+                    <select id="editClientCountry" required>
+                        <option value="BR">Brasil (BR)</option>
+                        <option value="AR">Argentina (AR)</option>
+                        <option value="UY">Uruguai (UY)</option>
+                        <option value="PY">Paraguai (PY)</option>
+                        <option value="CL">Chile (CL)</option>
+                        <option value="PT">Portugal (PT)</option>
+                        <option value="US">Estados Unidos (US)</option>
+                    </select>
+                </div>
+                <div class="form-actions">
+                    <button type="button" class="btn btn-secondary" onclick="closeEditClientModal()">Cancelar</button>
+                    <button type="submit" class="btn btn-primary">Salvar</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Modal Lista de Faxinas -->
+    <div class="modal" id="faxinasModal">
+        <div class="modal-content" style="max-width: 1000px;">
+            <div class="modal-header">
+                <h2><i class="fas fa-broom"></i> Lista de Faxinas/Limpeza</h2>
+                <button class="close-btn" onclick="closeFaxinasList()">&times;</button>
+            </div>
+            <div id="faxinasContent" style="padding: 30px; max-height: 70vh; overflow-y: auto;"></div>
+        </div>
+    </div>
+
+    <div class="tooltip" id="tooltip"></div>
+
+    <script>
+// ==================== SISTEMA DE GERENCIAMENTO DE RESERVAS - VERSÃO REFATORADA ====================
+// Cachoeira do Bom Jesus - Temporada Verão 2025/2026
+// Versão: 3.3.0 - Com Criptografia, Backup Automático e Segurança Avançada
+// ================================================================================================
+
+// ==================== FUNÇÕES ESSENCIAIS (DEFINIDAS PRIMEIRO) ====================
+
+function escapeHtml(unsafe) {
+    if (typeof unsafe !== 'string') return unsafe;
+    return unsafe
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#039;");
+}
+
+function showNotification(message, type = 'info', duration = 3000) {
+    const notification = document.createElement('div');
+    
+    const colors = {
+        success: { bg: '#48bb78', shadow: 'rgba(72, 187, 120, 0.4)' },
+        error: { bg: '#e53e3e', shadow: 'rgba(229, 62, 62, 0.4)' },
+        warning: { bg: '#ed8936', shadow: 'rgba(237, 137, 54, 0.4)' },
+        info: { bg: '#4299e1', shadow: 'rgba(66, 153, 225, 0.4)' }
+    };
+    
+    const color = colors[type] || colors.info;
+    
+    notification.style.cssText = `
+        position: fixed;
+        top: 20px;
+        right: 20px;
+        background: ${color.bg};
+        color: white;
+        padding: 15px 20px;
+        border-radius: 10px;
+        box-shadow: 0 5px 20px ${color.shadow};
+        z-index: 10001;
+        font-weight: 600;
+        max-width: 400px;
+        animation: slideIn 0.3s ease-out;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+    `;
+    
+    notification.innerHTML = `
+        <span>${escapeHtml(message)}</span>
+        <button onclick="this.parentElement.remove()" 
+                style="background: none; border: none; color: white; font-size: 1.2rem; cursor: pointer; padding: 0; margin-left: 10px;"
+                aria-label="Fechar notificação">
+            &times;
+        </button>
+    `;
+    
+    document.body.appendChild(notification);
+    
+    setTimeout(() => {
+        notification.style.animation = 'slideOut 0.3s ease-in';
+        setTimeout(() => notification.remove(), 300);
+    }, duration);
+}
+
+// ==================== SISTEMA DE CRIPTOGRAFIA ====================
+
+let currentPassword = null; // Senha atual em memória (não persistida)
+let saveCounter = 0; // Contador para backup automático
+let lastBackupDate = null; // Data do último backup
+
+const CryptoManager = {
+    // Gera uma chave de criptografia a partir da senha
+    async deriveKey(password, salt) {
+        const encoder = new TextEncoder();
+        const keyMaterial = await crypto.subtle.importKey(
+            'raw',
+            encoder.encode(password),
+            { name: 'PBKDF2' },
+            false,
+            ['deriveKey']
+        );
+        
+        return crypto.subtle.deriveKey(
+            {
+                name: 'PBKDF2',
+                salt: salt,
+                iterations: 100000,
+                hash: 'SHA-256'
+            },
+            keyMaterial,
+            { name: 'AES-GCM', length: 256 },
+            false,
+            ['encrypt', 'decrypt']
+        );
+    },
+    
+    // Criptografa dados
+    async encrypt(data, password) {
+        try {
+            const encoder = new TextEncoder();
+            const salt = crypto.getRandomValues(new Uint8Array(16));
+            const iv = crypto.getRandomValues(new Uint8Array(12));
+            const key = await this.deriveKey(password, salt);
+            
+            const encrypted = await crypto.subtle.encrypt(
+                { name: 'AES-GCM', iv: iv },
+                key,
+                encoder.encode(JSON.stringify(data))
+            );
+            
+            // Combina salt + iv + dados criptografados
+            const combined = new Uint8Array(salt.length + iv.length + encrypted.byteLength);
+            combined.set(salt, 0);
+            combined.set(iv, salt.length);
+            combined.set(new Uint8Array(encrypted), salt.length + iv.length);
+            
+            // Converte para base64
+            return btoa(String.fromCharCode(...combined));
+        } catch (e) {
+            console.error('Erro ao criptografar:', e);
+            throw e;
+        }
+    },
+    
+    // Descriptografa dados
+    async decrypt(encryptedData, password) {
+        try {
+            // Converte de base64
+            const combined = new Uint8Array(
+                atob(encryptedData).split('').map(c => c.charCodeAt(0))
+            );
+            
+            const salt = combined.slice(0, 16);
+            const iv = combined.slice(16, 28);
+            const data = combined.slice(28);
+            
+            const key = await this.deriveKey(password, salt);
+            
+            const decrypted = await crypto.subtle.decrypt(
+                { name: 'AES-GCM', iv: iv },
+                key,
+                data
+            );
+            
+            const decoder = new TextDecoder();
+            return JSON.parse(decoder.decode(decrypted));
+        } catch (e) {
+            console.error('Erro ao descriptografar:', e);
+            throw e;
+        }
+    },
+    
+    // Gera hash da senha para verificação
+    async hashPassword(password) {
+        const encoder = new TextEncoder();
+        const data = encoder.encode(password + '_reservas_salt_2025');
+        const hashBuffer = await crypto.subtle.digest('SHA-256', data);
+        const hashArray = Array.from(new Uint8Array(hashBuffer));
+        return hashArray.map(b => b.toString(16).padStart(2, '0')).join('');
+    }
+};
+
+// ==================== SISTEMA DE BACKUP AUTOMÁTICO ====================
+
+const BackupManager = {
+    BACKUP_INTERVAL: 5, // A cada 5 salvamentos
+    
+    shouldBackup() {
+        saveCounter++;
+        
+        // Backup a cada N salvamentos
+        if (saveCounter >= this.BACKUP_INTERVAL) {
+            saveCounter = 0;
+            return true;
+        }
+        
+        // Backup diário
+        const today = new Date().toDateString();
+        if (lastBackupDate !== today) {
+            lastBackupDate = today;
+            localStorage.setItem('lastBackupDate', today);
+            return true;
+        }
+        
+        return false;
+    },
+    
+    async createAutoBackup() {
+        try {
+            const backupData = {
+                reservations: reservations,
+                extraClients: extraClients,
+                backupDate: new Date().toISOString(),
+                version: '3.3.0'
+            };
+            
+            const blob = new Blob([JSON.stringify(backupData, null, 2)], {type: 'application/json'});
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = `backup_auto_${new Date().toISOString().split('T')[0]}_${Date.now()}.json`;
+            a.click();
+            URL.revokeObjectURL(url);
+            
+            this.showBackupNotification();
+            console.log('✅ Backup automático criado com sucesso');
+        } catch (e) {
+            console.error('Erro ao criar backup automático:', e);
+        }
+    },
+    
+    showBackupNotification() {
+        const indicator = document.createElement('div');
+        indicator.className = 'backup-indicator success';
+        indicator.innerHTML = '<i class="fas fa-cloud-download-alt"></i> Backup automático salvo na pasta Downloads';
+        document.body.appendChild(indicator);
+        
+        setTimeout(() => {
+            indicator.style.opacity = '0';
+            setTimeout(() => indicator.remove(), 300);
+        }, 4000);
+    }
+};
+
+// ==================== FUNÇÕES DE SEGURANÇA/LOGIN ====================
+
+async function checkSecuritySetup() {
+    const hasPassword = localStorage.getItem('passwordHash');
+    const hasEncryptedData = localStorage.getItem('encryptedReservations');
+    
+    if (!hasPassword) {
+        // Primeiro acesso - mostrar formulário de criação de senha
+        document.getElementById('loginForm').style.display = 'none';
+        document.getElementById('setupForm').style.display = 'block';
+        document.getElementById('securitySubtitle').textContent = 'Configure uma senha para proteger seus dados';
+        
+        // Verificar se existem dados antigos não criptografados
+        const oldData = localStorage.getItem('reservations');
+        if (oldData) {
+            document.getElementById('securitySubtitle').textContent = 'Dados existentes encontrados! Configure uma senha para criptografá-los.';
+        }
+    } else {
+        // Já tem senha - mostrar login
+        document.getElementById('loginForm').style.display = 'block';
+        document.getElementById('setupForm').style.display = 'none';
+        document.getElementById('loginHint').style.display = 'none';
+    }
+}
+
+async function setupPassword() {
+    const newPassword = document.getElementById('newPasswordInput').value;
+    const confirmPassword = document.getElementById('confirmPasswordInput').value;
+    const errorMsg = document.getElementById('setupErrorMsg');
+    
+    // Validações
+    if (newPassword.length < 4) {
+        errorMsg.textContent = 'A senha deve ter pelo menos 4 caracteres.';
+        errorMsg.style.display = 'block';
+        return;
+    }
+    
+    if (newPassword !== confirmPassword) {
+        errorMsg.textContent = 'As senhas não coincidem.';
+        errorMsg.style.display = 'block';
+        return;
+    }
+    
+    try {
+        // Salvar hash da senha
+        const passwordHash = await CryptoManager.hashPassword(newPassword);
+        localStorage.setItem('passwordHash', passwordHash);
+        
+        // Definir senha atual
+        currentPassword = newPassword;
+        
+        // Verificar se existem dados antigos para migrar
+        const oldData = localStorage.getItem('reservations');
+        if (oldData) {
+            try {
+                const parsedData = JSON.parse(oldData);
+                reservations = parsedData;
+                
+                // Converter datas
+                for (let unit in reservations) {
+                    if (Array.isArray(reservations[unit])) {
+                        reservations[unit] = reservations[unit].map(r => ({
+                            ...r,
+                            checkIn: new Date(r.checkIn),
+                            checkOut: new Date(r.checkOut)
+                        }));
+                    }
+                }
+                
+                // Salvar dados criptografados
+                await saveEncryptedData();
+                
+                // Remover dados antigos não criptografados
+                localStorage.removeItem('reservations');
+                
+                console.log('✅ Dados migrados e criptografados com sucesso');
+            } catch (e) {
+                console.error('Erro ao migrar dados:', e);
+            }
+        } else {
+            // Salvar dados vazios criptografados
+            await saveEncryptedData();
+        }
+        
+        // Carregar clientes extras se existirem
+        const oldClients = localStorage.getItem('extraClients');
+        if (oldClients) {
+            extraClients = JSON.parse(oldClients);
+            await saveEncryptedClients();
+            localStorage.removeItem('extraClients');
+        }
+        
+        // Esconder overlay e mostrar sistema
+        document.getElementById('securityOverlay').style.display = 'none';
+        document.getElementById('mainContainer').style.display = 'block';
+        
+        // Inicializar sistema
+        initializeSystemAfterLogin();
+        
+        showNotification('🔒 Sistema protegido com sucesso! Seus dados agora estão criptografados.', 'success', 5000);
+        
+    } catch (e) {
+        console.error('Erro ao configurar senha:', e);
+        errorMsg.textContent = 'Erro ao configurar senha. Tente novamente.';
+        errorMsg.style.display = 'block';
+    }
+}
+
+async function unlockSystem() {
+    const password = document.getElementById('passwordInput').value;
+    const errorMsg = document.getElementById('errorMsg');
+    
+    // Verificar se é primeiro acesso (sem senha configurada)
+    const hasPassword = localStorage.getItem('passwordHash');
+    if (!hasPassword) {
+        // Redirecionar para configuração de senha
+        document.getElementById('loginForm').style.display = 'none';
+        document.getElementById('setupForm').style.display = 'block';
+        document.getElementById('securitySubtitle').textContent = 'Configure uma senha para proteger seus dados';
+        return;
+    }
+    
+    try {
+        // Verificar senha
+        const passwordHash = await CryptoManager.hashPassword(password);
+        const storedHash = localStorage.getItem('passwordHash');
+        
+        if (passwordHash !== storedHash) {
+            errorMsg.style.display = 'block';
+            document.getElementById('passwordInput').value = '';
+            return;
+        }
+        
+        // Senha correta - definir senha atual
+        currentPassword = password;
+        
+        // Carregar dados criptografados
+        await loadEncryptedData();
+        await loadEncryptedClients();
+        
+        // Esconder overlay e mostrar sistema
+        document.getElementById('securityOverlay').style.display = 'none';
+        document.getElementById('mainContainer').style.display = 'block';
+        
+        // Inicializar sistema
+        initializeSystemAfterLogin();
+        
+        showNotification('🔓 Sistema desbloqueado com sucesso!', 'success');
+        
+    } catch (e) {
+        console.error('Erro ao desbloquear:', e);
+        errorMsg.textContent = 'Erro ao descriptografar dados. Verifique a senha.';
+        errorMsg.style.display = 'block';
+    }
+}
+
+async function saveEncryptedData() {
+    if (!currentPassword) {
+        console.error('Senha não definida');
+        return false;
+    }
+    
+    try {
+        // Preparar dados para criptografia (converter datas para string)
+        const dataToEncrypt = {
+            UN01: [],
+            UN02: [],
+            UN03: []
+        };
+        
+        for (let unit of ['UN01', 'UN02', 'UN03']) {
+            if (reservations[unit] && Array.isArray(reservations[unit])) {
+                dataToEncrypt[unit] = reservations[unit].map(r => {
+                    // Garantir que as datas são objetos Date válidos
+                    const checkIn = r.checkIn instanceof Date ? r.checkIn : new Date(r.checkIn);
+                    const checkOut = r.checkOut instanceof Date ? r.checkOut : new Date(r.checkOut);
+                    
+                    return {
+                        ...r,
+                        checkIn: checkIn.toISOString(),
+                        checkOut: checkOut.toISOString()
+                    };
+                });
+            }
+        }
+        
+        const encrypted = await CryptoManager.encrypt(dataToEncrypt, currentPassword);
+        localStorage.setItem('encryptedReservations', encrypted);
+        
+        // Verificar se deve fazer backup automático
+        if (BackupManager.shouldBackup()) {
+            BackupManager.createAutoBackup();
+        }
+        
+        return true;
+    } catch (e) {
+        console.error('Erro ao salvar dados criptografados:', e);
+        return false;
+    }
+}
+
+async function loadEncryptedData() {
+    if (!currentPassword) {
+        console.error('Senha não definida');
+        return;
+    }
+    
+    try {
+        const encrypted = localStorage.getItem('encryptedReservations');
+        if (!encrypted) {
+            reservations = { UN01: [], UN02: [], UN03: [] };
+            return;
+        }
+        
+        const decrypted = await CryptoManager.decrypt(encrypted, currentPassword);
+        
+        // Converter datas de volta para objetos Date
+        for (let unit in decrypted) {
+            if (Array.isArray(decrypted[unit])) {
+                decrypted[unit] = decrypted[unit].map(r => ({
+                    ...r,
+                    checkIn: new Date(r.checkIn),
+                    checkOut: new Date(r.checkOut)
+                }));
+            }
+        }
+        
+        reservations = decrypted;
+    } catch (e) {
+        console.error('Erro ao carregar dados criptografados:', e);
+        throw e;
+    }
+}
+
+async function saveEncryptedClients() {
+    if (!currentPassword) return false;
+    
+    try {
+        const encrypted = await CryptoManager.encrypt(extraClients, currentPassword);
+        localStorage.setItem('encryptedClients', encrypted);
+        return true;
+    } catch (e) {
+        console.error('Erro ao salvar clientes criptografados:', e);
+        return false;
+    }
+}
+
+async function loadEncryptedClients() {
+    if (!currentPassword) return;
+    
+    try {
+        const encrypted = localStorage.getItem('encryptedClients');
+        if (!encrypted) {
+            extraClients = [];
+            return;
+        }
+        
+        extraClients = await CryptoManager.decrypt(encrypted, currentPassword);
+    } catch (e) {
+        console.error('Erro ao carregar clientes criptografados:', e);
+        extraClients = [];
+    }
+}
+
+function initializeSystemAfterLogin() {
+    // Carregar data do último backup
+    lastBackupDate = localStorage.getItem('lastBackupDate');
+    
+    updateAllCalendars();
+    updateStats();
+    updateReservationsList();
+    setupAutocomplete();
+    
+    console.log('✅ Sistema inicializado com sucesso');
+    console.log('📊 Reservas carregadas:', reservations);
+    console.log('👥 Clientes extras:', extraClients.length);
+}
+
+// Função para alterar senha
+async function changePassword() {
+    const currentPwd = prompt('Digite sua senha atual:');
+    if (!currentPwd) return;
+    
+    // Verificar senha atual
+    const currentHash = await CryptoManager.hashPassword(currentPwd);
+    const storedHash = localStorage.getItem('passwordHash');
+    
+    if (currentHash !== storedHash) {
+        alert('Senha atual incorreta!');
+        return;
+    }
+    
+    const newPwd = prompt('Digite a nova senha (mín. 4 caracteres):');
+    if (!newPwd || newPwd.length < 4) {
+        alert('Senha inválida. Deve ter pelo menos 4 caracteres.');
+        return;
+    }
+    
+    const confirmPwd = prompt('Confirme a nova senha:');
+    if (newPwd !== confirmPwd) {
+        alert('As senhas não coincidem!');
+        return;
+    }
+    
+    try {
+        // Atualizar senha
+        const newHash = await CryptoManager.hashPassword(newPwd);
+        localStorage.setItem('passwordHash', newHash);
+        currentPassword = newPwd;
+        
+        // Re-criptografar dados com nova senha
+        await saveEncryptedData();
+        await saveEncryptedClients();
+        
+        showNotification('🔒 Senha alterada com sucesso!', 'success');
+    } catch (e) {
+        console.error('Erro ao alterar senha:', e);
+        alert('Erro ao alterar senha. Tente novamente.');
+    }
+}
+
+// ==================== VARIÁVEIS GLOBAIS ====================
+let reservations = {
+    UN01: [],
+    UN02: [],
+    UN03: []
+};
+
+let extraClients = [];
+
+const currentMonths = {
+    UN01: new Date(2025, 10, 1), // Novembro 2025
+    UN02: new Date(2025, 10, 1),
+    UN03: new Date(2025, 10, 1)
+};
+
+let editingReservationId = null;
+let editingClientIndex = null;
+
+// ==================== FUNÇÕES UTILITÁRIAS ====================
+
+const Utils = {
+    calculateDays(checkIn, checkOut) {
+        if (!(checkIn instanceof Date) || !(checkOut instanceof Date)) {
+            console.error('calculateDays: parâmetros devem ser objetos Date');
+            return 0;
+        }
+        return Math.round((checkOut - checkIn) / (1000 * 60 * 60 * 24));
+    },
+    
+    formatDate(dateInput) {
+        if (!dateInput) return '-';
+        try {
+            let date;
+            if (typeof dateInput === 'string') {
+                date = new Date(dateInput + 'T00:00:00');
+            } else if (dateInput instanceof Date) {
+                date = dateInput;
+            } else {
+                return '-';
+            }
+            return date.toLocaleDateString('pt-BR');
+        } catch (e) {
+            console.error('Erro ao formatar data:', e);
+            return '-';
+        }
+    },
+    
+    formatCurrency(value) {
+        const numValue = parseFloat(value) || 0;
+        return `R$ ${numValue.toFixed(2)}`;
+    },
+    
+    calculateBalance(valorDevido, valorPago) {
+        return (parseFloat(valorDevido) || 0) - (parseFloat(valorPago) || 0);
+    },
+    
+    findReservationById(id) {
+        // Converter para string para comparação flexível
+        const searchId = String(id);
+        for (let unit in reservations) {
+            if (!Array.isArray(reservations[unit])) continue;
+            const reservation = reservations[unit].find(r => String(r.id) === searchId);
+            if (reservation) return { reservation, unit };
+        }
+        return null;
+    },
+    
+    getAllReservations() {
+        let allRes = [];
+        for (let unit in reservations) {
+            allRes = allRes.concat(reservations[unit].map(r => ({ ...r, unit })));
+        }
+        return allRes;
+    }
+};
+
+// ==================== FUNÇÕES DE SANITIZAÇÃO E SEGURANÇA ====================
+
+function escapeHtml(unsafe) {
+    if (typeof unsafe !== 'string') return unsafe;
+    return unsafe
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#039;");
+}
+
+function validateWhatsApp(whatsapp) {
+    if (!whatsapp || typeof whatsapp !== 'string') return false;
+    const regex = /^\d{10,15}$/;
+    return regex.test(whatsapp.trim());
+}
+
+function isValidDateString(dateString) {
+    if (!dateString || typeof dateString !== 'string') return false;
+    const date = new Date(dateString);
+    return date instanceof Date && !isNaN(date);
+}
+
+function generateUniqueId() {
+    return Date.now().toString() + '-' + Math.random().toString(36).substr(2, 9);
+}
+
+// ==================== SISTEMA DE NOTIFICAÇÕES ====================
+
+function showNotification(message, type = 'info', duration = 3000) {
+    const notification = document.createElement('div');
+    
+    const colors = {
+        success: { bg: '#48bb78', shadow: 'rgba(72, 187, 120, 0.4)' },
+        error: { bg: '#e53e3e', shadow: 'rgba(229, 62, 62, 0.4)' },
+        warning: { bg: '#ed8936', shadow: 'rgba(237, 137, 54, 0.4)' },
+        info: { bg: '#4299e1', shadow: 'rgba(66, 153, 225, 0.4)' }
+    };
+    
+    const color = colors[type] || colors.info;
+    
+    notification.style.cssText = `
+        position: fixed;
+        top: 20px;
+        right: 20px;
+        background: ${color.bg};
+        color: white;
+        padding: 15px 20px;
+        border-radius: 10px;
+        box-shadow: 0 5px 20px ${color.shadow};
+        z-index: 10001;
+        font-weight: 600;
+        max-width: 400px;
+        animation: slideIn 0.3s ease-out;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+    `;
+    
+    notification.innerHTML = `
+        <span>${escapeHtml(message)}</span>
+        <button onclick="this.parentElement.remove()" 
+                style="background: none; border: none; color: white; font-size: 1.2rem; cursor: pointer; padding: 0; margin-left: 10px;"
+                aria-label="Fechar notificação">
+            &times;
+        </button>
+    `;
+    
+    document.body.appendChild(notification);
+    
+    setTimeout(() => {
+        notification.style.animation = 'slideOut 0.3s ease-in';
+        setTimeout(() => notification.remove(), 300);
+    }, duration);
+}
+
+// ==================== VALIDAÇÃO DE CONFLITOS DE DATAS ====================
+
+function hasDateOverlap(checkIn1, checkOut1, checkIn2, checkOut2) {
+    return checkIn1 < checkOut2 && checkOut1 > checkIn2;
+}
+
+function checkDateConflict(unit, checkIn, checkOut, excludeId = null) {
+    if (!unit || !reservations[unit]) {
+        console.error('checkDateConflict: unidade inválida', unit);
+        return null;
+    }
+    
+    if (!(checkIn instanceof Date) || !(checkOut instanceof Date)) {
+        console.error('checkDateConflict: datas devem ser objetos Date');
+        return null;
+    }
+    
+    const conflicts = reservations[unit].filter(r => {
+        if (excludeId && r.id === excludeId) return false;
+        return hasDateOverlap(checkIn, checkOut, r.checkIn, r.checkOut);
+    });
+    
+    return conflicts.length > 0 ? conflicts : null;
+}
+
+function validateReservation(reservationData) {
+    const errors = [];
+    
+    if (!reservationData.clientName || reservationData.clientName.trim() === '') {
+        errors.push('Nome do cliente é obrigatório');
+    }
+    
+    if (!reservationData.whatsapp || reservationData.whatsapp.trim() === '') {
+        errors.push('WhatsApp é obrigatório');
+    } else if (!validateWhatsApp(reservationData.whatsapp)) {
+        errors.push('Número de WhatsApp inválido. Use apenas números (ex: 5548999999999)');
+    }
+    
+    if (!reservationData.country || reservationData.country.trim() === '') {
+        errors.push('País é obrigatório');
+    }
+    
+    if (!reservationData.unit || !['UN01', 'UN02', 'UN03'].includes(reservationData.unit)) {
+        errors.push('Unidade inválida');
+    }
+    
+    if (!reservationData.status || !['Resv', 'Conf', 'Canc'].includes(reservationData.status)) {
+        errors.push('Status inválido');
+    }
+    
+    if (!(reservationData.checkIn instanceof Date) || isNaN(reservationData.checkIn)) {
+        errors.push('Data de check-in inválida');
+    }
+    
+    if (!(reservationData.checkOut instanceof Date) || isNaN(reservationData.checkOut)) {
+        errors.push('Data de check-out inválida');
+    }
+    
+    if (reservationData.checkIn && reservationData.checkOut) {
+        if (reservationData.checkOut <= reservationData.checkIn) {
+            errors.push('A data de check-out deve ser posterior à data de check-in');
+        }
+        
+        const hoje = new Date();
+        hoje.setHours(0, 0, 0, 0);
+        const umAnoAtras = new Date(hoje);
+        umAnoAtras.setFullYear(hoje.getFullYear() - 1);
+        
+        if (reservationData.checkIn < umAnoAtras) {
+            errors.push('Data de check-in não pode ser anterior a um ano atrás');
+        }
+        
+        const days = Utils.calculateDays(reservationData.checkIn, reservationData.checkOut);
+        if (days > 180) {
+            errors.push('Duração máxima de reserva é 180 dias');
+        }
+        
+        if (days < 1) {
+            errors.push('Duração mínima de reserva é 1 dia');
+        }
+    }
+    
+    if (reservationData.valorDevido < 0) {
+        errors.push('Valor devido não pode ser negativo');
+    }
+    
+    if (reservationData.valorPago < 0) {
+        errors.push('Valor pago não pode ser negativo');
+    }
+    
+    if (reservationData.valorPago > reservationData.valorDevido) {
+        errors.push('Valor pago não pode ser maior que o valor devido');
+    }
+    
+    if (reservationData.dataSinal && !isValidDateString(reservationData.dataSinal)) {
+        errors.push('Data do pagamento do sinal inválida');
+    }
+    
+    return {
+        isValid: errors.length === 0,
+        errors: errors
+    };
+}
+
+// ==================== GERENCIAMENTO DE ARMAZENAMENTO LOCAL ====================
+
+const StorageManager = {
+    isAvailable() {
+        try {
+            const test = '__storage_test__';
+            localStorage.setItem(test, test);
+            localStorage.removeItem(test);
+            return true;
+        } catch (e) {
+            return false;
+        }
+    },
+    
+    getItem(key, defaultValue = null) {
+        if (!this.isAvailable()) {
+            console.warn('localStorage não disponível');
+            return defaultValue;
+        }
+        
+        try {
+            const item = localStorage.getItem(key);
+            return item ? JSON.parse(item) : defaultValue;
+        } catch (e) {
+            console.error(`Erro ao ler ${key} do localStorage:`, e);
+            return defaultValue;
+        }
+    },
+    
+    setItem(key, value) {
+        if (!this.isAvailable()) {
+            console.warn('localStorage não disponível - dados não serão persistidos');
+            return false;
+        }
+        
+        try {
+            localStorage.setItem(key, JSON.stringify(value));
+            return true;
+        } catch (e) {
+            if (e.name === 'QuotaExceededError') {
+                showNotification('⚠️ Armazenamento local cheio! Considere exportar e limpar dados antigos.', 'warning', 5000);
+            }
+            console.error(`Erro ao salvar ${key} no localStorage:`, e);
+            return false;
+        }
+    },
+    
+    removeItem(key) {
+        if (!this.isAvailable()) return false;
+        
+        try {
+            localStorage.removeItem(key);
+            return true;
+        } catch (e) {
+            console.error(`Erro ao remover ${key} do localStorage:`, e);
+            return false;
+        }
+    }
+};
+
+function saveData() {
+    // Usar criptografia se a senha estiver definida
+    if (currentPassword) {
+        saveEncryptedData().then(success => {
+            if (!success) {
+                showNotification('⚠️ Erro ao salvar dados criptografados.', 'error');
+            }
+        });
+    } else {
+        // Fallback para armazenamento não criptografado (não deve acontecer)
+        const success = StorageManager.setItem('reservations', reservations);
+        if (!success) {
+            showNotification('⚠️ Erro ao salvar dados. Verifique o espaço disponível.', 'error');
+        }
+    }
+}
+
+function loadData() {
+    const data = StorageManager.getItem('reservations', {
+        UN01: [],
+        UN02: [],
+        UN03: []
+    });
+    
+    try {
+        for (let unit in data) {
+            if (Array.isArray(data[unit])) {
+                data[unit] = data[unit].map(r => ({
+                    ...r,
+                    checkIn: new Date(r.checkIn),
+                    checkOut: new Date(r.checkOut)
+                }));
+            }
+        }
+    } catch (e) {
+        console.error('Erro ao converter datas:', e);
+        showNotification('⚠️ Erro ao carregar dados. Alguns dados podem estar incorretos.', 'warning');
+    }
+    
+    return data;
+}
+
+function saveExtraClients() {
+    // Usar criptografia se a senha estiver definida
+    if (currentPassword) {
+        saveEncryptedClients();
+    } else {
+        StorageManager.setItem('extraClients', extraClients);
+    }
+}
+
+function loadExtraClients() {
+    return StorageManager.getItem('extraClients', []);
+}
+
+// ==================== MODAL E FORMULÁRIOS ====================
+
+function openNewReservation(unit) {
+    editingReservationId = null;
+    document.getElementById('modalTitle').textContent = `Nova Reserva - ${unit}`;
+    document.getElementById('reservationForm').reset();
+    document.getElementById('unit').value = unit;
+    document.getElementById('reservationModal').style.display = 'block';
+}
+
+function closeModal() {
+    document.getElementById('reservationModal').style.display = 'none';
+    editingReservationId = null;
+    document.getElementById('reservationForm').reset();
+}
+
+function editReservationById(id) {
+    console.log('Editando reserva com ID:', id, 'Tipo:', typeof id);
+    console.log('Reservas atuais:', JSON.stringify(Object.keys(reservations).map(u => ({unit: u, count: reservations[u].length, ids: reservations[u].map(r => r.id)}))));
+    
+    const result = Utils.findReservationById(id);
+    console.log('Resultado da busca:', result);
+    
+    if (!result) {
+        showNotification('❌ Reserva não encontrada (ID: ' + id + ')', 'error');
+        return;
+    }
+    
+    const { reservation, unit } = result;
+    editingReservationId = id;
+    
+    document.getElementById('modalTitle').textContent = `Editar Reserva - ${unit}`;
+    document.getElementById('clientName').value = reservation.clientName;
+    document.getElementById('whatsapp').value = reservation.whatsapp;
+    document.getElementById('country').value = reservation.country;
+    document.getElementById('unit').value = unit;
+    document.getElementById('checkinDate').value = reservation.checkIn.toISOString().split('T')[0];
+    document.getElementById('checkoutDate').value = reservation.checkOut.toISOString().split('T')[0];
+    document.getElementById('status').value = reservation.status;
+    document.getElementById('valorDevido').value = reservation.valorDevido || 0;
+    document.getElementById('valorPago').value = reservation.valorPago || 0;
+    document.getElementById('dataSinal').value = reservation.dataSinal || '';
+    document.getElementById('observacoes').value = reservation.observacoes || '';
+    
+    document.getElementById('reservationModal').style.display = 'block';
+}
+
+function saveReservation(event) {
+    event.preventDefault();
+    
+    try {
+        const clientName = document.getElementById('clientName').value.trim();
+        const whatsapp = document.getElementById('whatsapp').value.trim();
+        const country = document.getElementById('country').value;
+        const unit = document.getElementById('unit').value;
+        const checkinDateValue = document.getElementById('checkinDate').value;
+        const checkoutDateValue = document.getElementById('checkoutDate').value;
+        const status = document.getElementById('status').value;
+        const valorDevido = parseFloat(document.getElementById('valorDevido').value) || 0;
+        const valorPago = parseFloat(document.getElementById('valorPago').value) || 0;
+        const dataSinal = document.getElementById('dataSinal').value || null;
+        const observacoes = document.getElementById('observacoes').value.trim();
+        
+        const checkIn = new Date(checkinDateValue + 'T14:00:00');
+        const checkOut = new Date(checkoutDateValue + 'T12:00:00');
+        
+        const reservationData = {
+            id: editingReservationId || generateUniqueId(),
+            clientName,
+            whatsapp,
+            country,
+            unit,
+            checkIn,
+            checkOut,
+            status,
+            valorDevido,
+            valorPago,
+            dataSinal,
+            observacoes
+        };
+        
+        const validation = validateReservation(reservationData);
+        
+        if (!validation.isValid) {
+            const errorMessage = '❌ Erros encontrados:\n\n' + validation.errors.join('\n');
+            alert(errorMessage);
+            showNotification('Corrija os erros no formulário', 'error');
+            return;
+        }
+        
+        const conflicts = checkDateConflict(unit, checkIn, checkOut, editingReservationId);
+        
+        if (conflicts) {
+            const conflictDetails = conflicts.map(c => {
+                const days = Utils.calculateDays(c.checkIn, c.checkOut);
+                return `• ${escapeHtml(c.clientName)}\n  ${c.checkIn.toLocaleDateString('pt-BR')} - ${c.checkOut.toLocaleDateString('pt-BR')} (${days} diárias)`;
+            }).join('\n\n');
+            
+            const confirmMessage = 
+                `⚠️ CONFLITO DE DATAS DETECTADO!\n\n` +
+                `As datas selecionadas conflitam com as seguintes reservas:\n\n` +
+                `${conflictDetails}\n\n` +
+                `Deseja realmente continuar e criar uma reserva sobreposta?\n\n` +
+                `ATENÇÃO: Isso pode causar problemas operacionais!`;
+            
+            const confirmOverride = confirm(confirmMessage);
+            
+            if (!confirmOverride) {
+                showNotification('Operação cancelada - conflito de datas', 'warning');
+                return;
+            }
+        }
+        
+        if (editingReservationId) {
+            // Converter para string para comparação flexível
+            const searchId = String(editingReservationId);
+            
+            // Primeiro, tentar encontrar na unidade selecionada
+            let idx = reservations[unit].findIndex(r => String(r.id) === searchId);
+            let originalUnit = unit;
+            
+            // Se não encontrou na unidade selecionada, buscar em todas as unidades
+            if (idx === -1) {
+                for (let u in reservations) {
+                    idx = reservations[u].findIndex(r => String(r.id) === searchId);
+                    if (idx !== -1) {
+                        originalUnit = u;
+                        break;
+                    }
+                }
+            }
+            
+            if (idx !== -1) {
+                // Se a unidade mudou, remover da antiga e adicionar na nova
+                if (originalUnit !== unit) {
+                    reservations[originalUnit].splice(idx, 1);
+                    reservations[unit].push(reservationData);
+                    showNotification(`✅ Reserva de ${clientName} movida para ${unit} e atualizada!`, 'success');
+                } else {
+                    reservations[unit][idx] = reservationData;
+                    showNotification(`✅ Reserva de ${clientName} atualizada com sucesso!`, 'success');
+                }
+            } else {
+                console.error('ID buscado:', searchId);
+                console.error('IDs disponíveis:', Object.keys(reservations).map(u => ({unit: u, ids: reservations[u].map(r => String(r.id))})));
+                throw new Error('Reserva não encontrada para edição');
+            }
+        } else {
+            reservations[unit].push(reservationData);
+            showNotification(`✅ Reserva de ${clientName} criada com sucesso!`, 'success');
+        }
+        
+        saveData();
+        updateAllCalendars();
+        updateStats();
+        updateReservationsList();
+        setupAutocomplete();
+        closeModal();
+        
+        console.log('Reserva salva:', {
+            id: reservationData.id,
+            cliente: clientName,
+            unidade: unit,
+            periodo: `${checkIn.toLocaleDateString('pt-BR')} - ${checkOut.toLocaleDateString('pt-BR')}`,
+            timestamp: new Date().toISOString()
+        });
+        
+    } catch (error) {
+        console.error('Erro ao salvar reserva:', error);
+        showNotification('❌ Erro ao salvar reserva. Tente novamente.', 'error');
+        alert('Erro ao salvar reserva: ' + error.message);
+    }
+}
+
+function deleteReservation(id) {
+    try {
+        const result = Utils.findReservationById(id);
+        
+        if (!result) {
+            showNotification('❌ Reserva não encontrada', 'error');
+            return;
+        }
+        
+        const { reservation, unit } = result;
+        const days = Utils.calculateDays(reservation.checkIn, reservation.checkOut);
+        
+        const confirmMessage = 
+            `Tem certeza que deseja excluir esta reserva?\n\n` +
+            `Cliente: ${reservation.clientName}\n` +
+            `Unidade: ${unit}\n` +
+            `Período: ${reservation.checkIn.toLocaleDateString('pt-BR')} - ${reservation.checkOut.toLocaleDateString('pt-BR')}\n` +
+            `Diárias: ${days}\n` +
+            `Valor: ${Utils.formatCurrency(reservation.valorDevido)}\n\n` +
+            `Esta ação não pode ser desfeita!`;
+        
+        if (!confirm(confirmMessage)) {
+            return;
+        }
+        
+        const idx = reservations[unit].findIndex(r => r.id === id);
+        if (idx !== -1) {
+            reservations[unit].splice(idx, 1);
+            saveData();
+            updateAllCalendars();
+            updateStats();
+            updateReservationsList();
+            setupAutocomplete();
+            showNotification(`✅ Reserva de ${reservation.clientName} excluída com sucesso!`, 'success');
+            
+            console.log('Reserva excluída:', {
+                id: id,
+                cliente: reservation.clientName,
+                unidade: unit,
+                timestamp: new Date().toISOString()
+            });
+        }
+        
+    } catch (error) {
+        console.error('Erro ao excluir reserva:', error);
+        showNotification('❌ Erro ao excluir reserva', 'error');
+    }
+}
+
+function updateReservationsList() {
+    const tbody = document.getElementById('reservationsTableBody');
+    const filter = document.getElementById('filterUnit').value;
+    tbody.innerHTML = '';
+    
+    let allRes = Utils.getAllReservations();
+    if (filter) {
+        allRes = allRes.filter(r => r.unit === filter);
+    }
+    
+    allRes.forEach(r => {
+        const days = Utils.calculateDays(r.checkIn, r.checkOut);
+        const balance = Utils.calculateBalance(r.valorDevido, r.valorPago);
+        const row = tbody.insertRow();
+        
+        const obsResumo = r.observacoes ? (r.observacoes.length > 30 ? r.observacoes.substring(0, 30) + '...' : r.observacoes) : '-';
+        
+        row.innerHTML = `
+            <td data-label="Cliente">${escapeHtml(r.clientName)}</td>
+            <td data-label="WhatsApp">${escapeHtml(r.whatsapp)}</td>
+            <td data-label="Unidade">${escapeHtml(r.unit)}</td>
+            <td data-label="Check-in">${r.checkIn.toLocaleDateString('pt-BR')}</td>
+            <td data-label="Check-out">${r.checkOut.toLocaleDateString('pt-BR')}</td>
+            <td data-label="Diárias">${days}</td>
+            <td data-label="Status">${escapeHtml(r.status)}</td>
+            <td data-label="Sinal">${Utils.formatDate(r.dataSinal)}</td>
+            <td data-label="Valor">${Utils.formatCurrency(r.valorDevido)} ${balance > 0 ? `(Pendente: ${Utils.formatCurrency(balance)})` : ''}</td>
+            <td data-label="Obs." title="${escapeHtml(r.observacoes || '')}">${escapeHtml(obsResumo)}</td>
+            <td data-label="Ações">
+                <button class="btn-action edit" data-id="${r.id}" title="Editar">
+                    <i class="fas fa-edit"></i>
+                </button>
+                <button class="btn-action whatsapp" data-id="${r.id}" title="WhatsApp">
+                    <i class="fab fa-whatsapp"></i>
+                </button>
+                <button class="btn-action delete" data-id="${r.id}" title="Excluir">
+                    <i class="fas fa-trash"></i>
+                </button>
+            </td>
+        `;
+        
+        row.querySelector('.btn-action.edit').addEventListener('click', () => editReservationById(r.id));
+        row.querySelector('.btn-action.whatsapp').addEventListener('click', () => sendWhatsApp(r.id));
+        row.querySelector('.btn-action.delete').addEventListener('click', () => deleteReservation(r.id));
+    });
+}
+
+function sendWhatsApp(id) {
+    const result = Utils.findReservationById(id);
+    if (!result) {
+        showNotification('❌ Reserva não encontrada', 'error');
+        return;
+    }
+    
+    const { reservation } = result;
+    const days = Utils.calculateDays(reservation.checkIn, reservation.checkOut);
+    const msg = `Olá ${reservation.clientName}! Sua reserva na ${reservation.unit} está confirmada. Check-in: ${reservation.checkIn.toLocaleDateString('pt-BR')}, Check-out: ${reservation.checkOut.toLocaleDateString('pt-BR')} (${days} diárias).`;
+    window.open(`https://api.whatsapp.com/send?phone=${reservation.whatsapp}&text=${encodeURIComponent(msg)}`, '_blank');
+}
+
+// ==================== CALENDÁRIOS ====================
+
+function previousMonth(unit) {
+    currentMonths[unit].setMonth(currentMonths[unit].getMonth() - 1);
+    updateCalendar(unit);
+}
+
+function nextMonth(unit) {
+    currentMonths[unit].setMonth(currentMonths[unit].getMonth() + 1);
+    updateCalendar(unit);
+}
+
+function updateAllCalendars() {
+    updateCalendar('UN01');
+    updateCalendar('UN02');
+    updateCalendar('UN03');
+}
+
+function updateCalendar(unit) {
+    const cal = document.getElementById(`calendar-${unit}`);
+    const monthYear = document.getElementById(`monthYear-${unit}`);
+    const month = currentMonths[unit].getMonth();
+    const year = currentMonths[unit].getFullYear();
+    
+    const monthNames = ['Janeiro', 'Fevereiro', 'Março', 'Abril', 'Maio', 'Junho',
+        'Julho', 'Agosto', 'Setembro', 'Outubro', 'Novembro', 'Dezembro'];
+    monthYear.textContent = `${monthNames[month]} ${year}`;
+    
+    cal.innerHTML = '';
+    
+    const days = ['Dom', 'Seg', 'Ter', 'Qua', 'Qui', 'Sex', 'Sáb'];
+    days.forEach(d => {
+        const div = document.createElement('div');
+        div.className = 'calendar-day header';
+        div.textContent = d;
+        cal.appendChild(div);
+    });
+    
+    const firstDay = new Date(year, month, 1);
+    const startDate = new Date(firstDay);
+    startDate.setDate(startDate.getDate() - firstDay.getDay());
+    
+    for (let i = 0; i < 42; i++) {
+        const date = new Date(startDate);
+        date.setDate(startDate.getDate() + i);
+        
+        const div = document.createElement('div');
+        div.className = 'calendar-day';
+        div.textContent = date.getDate();
+        
+        if (date.getMonth() !== month) div.classList.add('other-month');
+        
+        const unitReservations = reservations[unit] || [];
+        const isCheckIn = unitReservations.find(r => isSameDay(r.checkIn, date));
+        const isCheckOut = unitReservations.find(r => isSameDay(r.checkOut, date));
+        const isOccupied = unitReservations.find(r => date >= r.checkIn && date < r.checkOut);
+        
+        if (isCheckIn && isCheckOut) {
+            div.classList.add('overlap');
+        } else if (isCheckIn) {
+            div.classList.add('checkin');
+        } else if (isCheckOut) {
+            div.classList.add('checkout');
+        } else if (isOccupied) {
+            div.classList.add('occupied');
+        }
+        
+        if (isOccupied || isCheckIn || isCheckOut) {
+            const res = isCheckIn || isCheckOut || isOccupied;
+            // Tooltip persistente - abre ao clicar na célula, fecha ao clicar fora
+            div.onclick = (e) => {
+                e.stopPropagation();
+                showCalendarTooltip(e, res, date, unit);
+            };
+            div.style.cursor = 'pointer';
+        }
+        cal.appendChild(div);
+    }
+}
+
+function isSameDay(d1, d2) {
+    return d1.getFullYear() === d2.getFullYear() &&
+           d1.getMonth() === d2.getMonth() &&
+           d1.getDate() === d2.getDate();
+}
+
+
+// ========== FUNÇÃO DE TOOLTIP MELHORADA - MOSTRA SOBREPOSIÇÃO ==========
+function showCalendarTooltip(event, reservation, date, unit) {
+    const tooltip = document.getElementById('tooltip');
+    if (!tooltip) return;
+    
+    console.log('Tooltip para:', date.toDateString(), 'em', unit);
+    console.log('Reserva recebida:', reservation ? {id: reservation.id, nome: reservation.clientName} : 'nenhuma');
+    
+    // Buscar todas as reservas que afetam este dia
+    const saidas = [];
+    const entradas = [];
+    const hospedados = [];
+    
+    if (reservations[unit]) {
+        for (let res of reservations[unit]) {
+            const checkIn = new Date(res.checkIn);
+            const checkOut = new Date(res.checkOut);
+            
+            // Normalizar TODAS as datas para meia-noite
+            const dateNorm = new Date(date.getFullYear(), date.getMonth(), date.getDate(), 0, 0, 0, 0);
+            const checkOutNorm = new Date(checkOut.getFullYear(), checkOut.getMonth(), checkOut.getDate(), 0, 0, 0, 0);
+            const checkInNorm = new Date(checkIn.getFullYear(), checkIn.getMonth(), checkIn.getDate(), 0, 0, 0, 0);
+            
+            // SAÍDA: Se é o dia do checkout (hóspede sai às 10h)
+            const isSaida = dateNorm.getTime() === checkOutNorm.getTime();
+            // ENTRADA: Se é o dia do checkin (hóspede entra às 14h)
+            const isEntrada = dateNorm.getTime() === checkInNorm.getTime();
+            // HOSPEDADO: Se está entre checkin e checkout (exclusive)
+            const isHospedado = dateNorm.getTime() > checkInNorm.getTime() && dateNorm.getTime() < checkOutNorm.getTime();
+            
+            if (isSaida) saidas.push(res);
+            if (isEntrada) entradas.push(res);
+            if (isHospedado && !isSaida && !isEntrada) hospedados.push(res);
+        }
+    }
+    
+    console.log('Resultado:', saidas.length, 'saídas,', entradas.length, 'entradas,', hospedados.length, 'hospedados');
+    console.log('IDs Saídas:', saidas.map(r => r.id));
+    console.log('IDs Entradas:', entradas.map(r => r.id));
+    console.log('IDs Hospedados:', hospedados.map(r => r.id));
+    
+    let content = '';
+    
+    // SOBREPOSIÇÃO - Mostrar ambos os hóspedes
+    if (saidas.length > 0 && entradas.length > 0) {
+        content = '<div style="background: #ffffff; border-radius: 10px; overflow: hidden; min-width: 300px;">';
+        // Cabeçalho vermelho
+        content += '<div style="background: linear-gradient(135deg, #e74c3c, #c0392b); color: white; padding: 12px 15px; text-align: center;">';
+        content += '<div style="font-size: 1.1em; font-weight: bold;">⚠️ SOBREPOSIÇÃO</div>';
+        content += '<div style="font-size: 0.85em; opacity: 0.9;">Check-out & Check-in no mesmo dia</div>';
+        content += '</div>';
+        
+        // Corpo
+        content += '<div style="padding: 15px;">';
+        
+        // Seção SAÍDA
+        content += '<div style="background: #fff5f5; border: 2px solid #fc8181; border-radius: 8px; padding: 12px; margin-bottom: 12px;">';
+        content += '<div style="color: #c53030; font-weight: bold; font-size: 1em; margin-bottom: 8px;">🚪 SAÍDA (10h)</div>';
+        for (let res of saidas) {
+            content += '<div style="background: white; padding: 10px; border-radius: 6px; border: 1px solid #feb2b2;">';
+            content += '<div style="font-weight: bold; font-size: 1.05em; color: #2d3748;">' + escapeHtml(res.clientName) + '</div>';
+            content += '<div style="color: #4a5568; font-size: 0.9em; margin-top: 4px;">📱 ' + (res.whatsapp || 'Sem WhatsApp') + '</div>';
+            content += '<div style="color: #4a5568; font-size: 0.9em;">🏠 ' + res.unit + '</div>';
+            if (res.observacoes) {
+                content += '<div style="color: #718096; font-size: 0.85em; margin-top: 6px; padding: 6px; background: #f7fafc; border-radius: 4px; border-left: 3px solid #fc8181;">📝 ' + escapeHtml(res.observacoes) + '</div>';
+            }
+            content += '<button onclick="editReservationById(\'' + res.id + '\'); hideCalendarTooltip(); event.stopPropagation();" style="margin-top: 8px; padding: 6px 14px; background: #e53e3e; color: white; border: none; border-radius: 5px; cursor: pointer; font-size: 0.85em; font-weight: 600;">✏️ Editar</button>';
+            content += '</div>';
+        }
+        content += '</div>';
+        
+        // Seção ENTRADA
+        content += '<div style="background: #f0fff4; border: 2px solid #68d391; border-radius: 8px; padding: 12px;">';
+        content += '<div style="color: #276749; font-weight: bold; font-size: 1em; margin-bottom: 8px;">🔑 ENTRADA (14h)</div>';
+        for (let res of entradas) {
+            content += '<div style="background: white; padding: 10px; border-radius: 6px; border: 1px solid #9ae6b4;">';
+            content += '<div style="font-weight: bold; font-size: 1.05em; color: #2d3748;">' + escapeHtml(res.clientName) + '</div>';
+            content += '<div style="color: #4a5568; font-size: 0.9em; margin-top: 4px;">📱 ' + (res.whatsapp || 'Sem WhatsApp') + '</div>';
+            content += '<div style="color: #4a5568; font-size: 0.9em;">🏠 ' + res.unit + '</div>';
+            if (res.observacoes) {
+                content += '<div style="color: #718096; font-size: 0.85em; margin-top: 6px; padding: 6px; background: #f7fafc; border-radius: 4px; border-left: 3px solid #68d391;">📝 ' + escapeHtml(res.observacoes) + '</div>';
+            }
+            content += '<button onclick="editReservationById(\'' + res.id + '\'); hideCalendarTooltip(); event.stopPropagation();" style="margin-top: 8px; padding: 6px 14px; background: #38a169; color: white; border: none; border-radius: 5px; cursor: pointer; font-size: 0.85em; font-weight: 600;">✏️ Editar</button>';
+            content += '</div>';
+        }
+        content += '</div>';
+        
+        content += '</div></div>';
+    }
+    // Apenas SAÍDA
+    else if (saidas.length > 0) {
+        content = '<div style="background: #ffffff; border-radius: 10px; overflow: hidden; min-width: 280px;">';
+        content += '<div style="background: linear-gradient(135deg, #ed8936, #dd6b20); color: white; padding: 12px 15px;">';
+        content += '<div style="font-size: 1.1em; font-weight: bold;">🚪 SAÍDA (10h)</div>';
+        content += '</div>';
+        content += '<div style="padding: 15px;">';
+        for (let res of saidas) {
+            content += '<div style="background: #fffaf0; padding: 12px; border-radius: 8px; border: 2px solid #fbd38d;">';
+            content += '<div style="font-weight: bold; font-size: 1.1em; color: #2d3748;">' + escapeHtml(res.clientName) + '</div>';
+            content += '<div style="color: #4a5568; font-size: 0.9em; margin-top: 6px;">📱 ' + (res.whatsapp || 'Sem WhatsApp') + '</div>';
+            content += '<div style="color: #4a5568; font-size: 0.9em;">🏠 ' + res.unit + '</div>';
+            if (res.observacoes) {
+                content += '<div style="color: #718096; font-size: 0.85em; margin-top: 8px; padding: 8px; background: #f7fafc; border-radius: 4px; border-left: 3px solid #ed8936;">📝 ' + escapeHtml(res.observacoes) + '</div>';
+            }
+            content += '<button onclick="editReservationById(\'' + res.id + '\'); hideCalendarTooltip(); event.stopPropagation();" style="margin-top: 10px; padding: 8px 16px; background: #dd6b20; color: white; border: none; border-radius: 5px; cursor: pointer; font-size: 0.9em; font-weight: 600;">✏️ Editar Reserva</button>';
+            content += '</div>';
+        }
+        content += '</div></div>';
+    }
+    // Apenas ENTRADA
+    else if (entradas.length > 0) {
+        content = '<div style="background: #ffffff; border-radius: 10px; overflow: hidden; min-width: 280px;">';
+        content += '<div style="background: linear-gradient(135deg, #48bb78, #38a169); color: white; padding: 12px 15px;">';
+        content += '<div style="font-size: 1.1em; font-weight: bold;">🔑 ENTRADA (14h)</div>';
+        content += '</div>';
+        content += '<div style="padding: 15px;">';
+        for (let res of entradas) {
+            content += '<div style="background: #f0fff4; padding: 12px; border-radius: 8px; border: 2px solid #9ae6b4;">';
+            content += '<div style="font-weight: bold; font-size: 1.1em; color: #2d3748;">' + escapeHtml(res.clientName) + '</div>';
+            content += '<div style="color: #4a5568; font-size: 0.9em; margin-top: 6px;">📱 ' + (res.whatsapp || 'Sem WhatsApp') + '</div>';
+            content += '<div style="color: #4a5568; font-size: 0.9em;">🏠 ' + res.unit + '</div>';
+            if (res.observacoes) {
+                content += '<div style="color: #718096; font-size: 0.85em; margin-top: 8px; padding: 8px; background: #f7fafc; border-radius: 4px; border-left: 3px solid #48bb78;">📝 ' + escapeHtml(res.observacoes) + '</div>';
+            }
+            content += '<button onclick="editReservationById(\'' + res.id + '\'); hideCalendarTooltip(); event.stopPropagation();" style="margin-top: 10px; padding: 8px 16px; background: #38a169; color: white; border: none; border-radius: 5px; cursor: pointer; font-size: 0.9em; font-weight: 600;">✏️ Editar Reserva</button>';
+            content += '</div>';
+        }
+        content += '</div></div>';
+    }
+    // Apenas HOSPEDADO
+    else if (hospedados.length > 0) {
+        content = '<div style="background: #ffffff; border-radius: 10px; overflow: hidden; min-width: 280px;">';
+        content += '<div style="background: linear-gradient(135deg, #4299e1, #3182ce); color: white; padding: 12px 15px;">';
+        content += '<div style="font-size: 1.1em; font-weight: bold;">🛏️ HOSPEDADO</div>';
+        content += '</div>';
+        content += '<div style="padding: 15px;">';
+        for (let res of hospedados) {
+            content += '<div style="background: #ebf8ff; padding: 12px; border-radius: 8px; border: 2px solid #90cdf4;">';
+            content += '<div style="font-weight: bold; font-size: 1.1em; color: #2d3748;">' + escapeHtml(res.clientName) + '</div>';
+            content += '<div style="color: #4a5568; font-size: 0.9em; margin-top: 6px;">📱 ' + (res.whatsapp || 'Sem WhatsApp') + '</div>';
+            content += '<div style="color: #4a5568; font-size: 0.9em;">🏠 ' + res.unit + '</div>';
+            if (res.observacoes) {
+                content += '<div style="color: #718096; font-size: 0.85em; margin-top: 8px; padding: 8px; background: #f7fafc; border-radius: 4px; border-left: 3px solid #4299e1;">📝 ' + escapeHtml(res.observacoes) + '</div>';
+            }
+            content += '<button onclick="editReservationById(\'' + res.id + '\'); hideCalendarTooltip(); event.stopPropagation();" style="margin-top: 10px; padding: 8px 16px; background: #3182ce; color: white; border: none; border-radius: 5px; cursor: pointer; font-size: 0.9em; font-weight: 600;">✏️ Editar Reserva</button>';
+            content += '</div>';
+        }
+        content += '</div></div>';
+    }
+    // Fallback para reserva única (compatibilidade)
+    else {
+        const days = Utils.calculateDays(reservation.checkIn, reservation.checkOut);
+        const saldo = Utils.calculateBalance(reservation.valorDevido, reservation.valorPago);
+        
+        content = '<div style="background: #ffffff; border-radius: 10px; overflow: hidden; min-width: 280px;">';
+        content += '<div style="background: linear-gradient(135deg, #667eea, #764ba2); color: white; padding: 12px 15px;">';
+        content += '<div style="font-size: 1.1em; font-weight: bold;">📋 ' + escapeHtml(reservation.clientName) + '</div>';
+        content += '</div>';
+        content += '<div style="padding: 15px;">';
+        content += '<div style="background: #f7fafc; padding: 12px; border-radius: 8px; border: 2px solid #e2e8f0;">';
+        content += '<div style="color: #4a5568; font-size: 0.9em;">🏠 ' + escapeHtml(reservation.unit) + '</div>';
+        content += '<div style="color: #4a5568; font-size: 0.9em;">📅 ' + reservation.checkIn.toLocaleDateString('pt-BR') + ' - ' + reservation.checkOut.toLocaleDateString('pt-BR') + '</div>';
+        content += '<div style="color: #4a5568; font-size: 0.9em;">🛏️ ' + days + ' diária(s)</div>';
+        content += '<div style="color: #4a5568; font-size: 0.9em;">✅ ' + escapeHtml(reservation.status) + '</div>';
+        if (reservation.valorDevido > 0) {
+            content += '<div style="color: #4a5568; font-size: 0.9em;">💰 ' + Utils.formatCurrency(reservation.valorDevido);
+            if (saldo > 0) {
+                content += ' <span style="color: #e53e3e; font-weight: bold;">(Pendente: ' + Utils.formatCurrency(saldo) + ')</span>';
+            } else {
+                content += ' <span style="color: #38a169; font-weight: bold;">✓ Pago</span>';
+            }
+            content += '</div>';
+        }
+        content += '</div>';
+        content += '</div></div>';
+    }
+    
+    tooltip.innerHTML = content;
+    tooltip.style.display = 'block';
+    tooltip.style.left = event.pageX + 15 + 'px';
+    tooltip.style.top = event.pageY + 15 + 'px';
+    tooltip.style.zIndex = '99999';
+}
+
+
+function hideCalendarTooltip() {
+    const tooltip = document.getElementById('tooltip');
+    if (tooltip) {
+        tooltip.style.display = 'none';
+    }
+}
+
+// Fechar tooltip ao clicar fora dele
+document.addEventListener('click', function(e) {
+    const tooltip = document.getElementById('tooltip');
+    if (tooltip && tooltip.style.display === 'block') {
+        // Verificar se o clique foi fora do tooltip e fora de uma célula do calendário
+        if (!tooltip.contains(e.target) && !e.target.closest('.calendar-day')) {
+            hideCalendarTooltip();
+        }
+    }
+});
+
+// Tooltip agora é persistente - fecha apenas ao clicar fora ou em outra célula
+
+// ==================== ESTATÍSTICAS ====================
+
+function updateStats() {
+    let total = 0;
+    let days = 0;
+    
+    for (let unit in reservations) {
+        total += reservations[unit].length;
+        reservations[unit].forEach(r => {
+            days += Utils.calculateDays(r.checkIn, r.checkOut);
+        });
+        
+        const unitReservationsElement = document.getElementById(`${unit.toLowerCase()}-reservations`);
+        if (unitReservationsElement) {
+            unitReservationsElement.textContent = `${reservations[unit].length} reservas`;
+        }
+    }
+    
+    const seasonDays = 212; // Nov 2025 - Mai 2026
+    const totalAvailableDays = seasonDays * 3;
+    const occupancyRate = totalAvailableDays > 0 ? (days / totalAvailableDays) * 100 : 0;
+    
+    document.getElementById('totalReservations').textContent = total;
+    document.getElementById('occupiedDays').textContent = Math.round(days);
+    document.getElementById('occupancyRate').textContent = Math.round(occupancyRate) + '%';
+}
+
+// ==================== GERENCIAMENTO DE CLIENTES ====================
+
+function showClientsManager() {
+    document.getElementById('clientsModal').style.display = 'block';
+    updateClientsList();
+}
+
+function closeClientsManager() {
+    document.getElementById('clientsModal').style.display = 'none';
+}
+
+function getAllClients() {
+    const clientsFromReservations = [];
+    for (let unit in reservations) {
+        if (!Array.isArray(reservations[unit])) continue;
+        reservations[unit].forEach(r => {
+            const clientName = r.clientName || r.nome || '';
+            const whatsapp = r.whatsapp || '';
+            const country = r.country || r.pais || '';
+            
+            if (clientName && !clientsFromReservations.find(c => c.clientName === clientName && c.whatsapp === whatsapp)) {
+                clientsFromReservations.push({
+                    clientName: clientName,
+                    whatsapp: whatsapp,
+                    country: country
+                });
+            }
+        });
+    }
+    
+    const allClients = [...clientsFromReservations];
+    if (Array.isArray(extraClients)) {
+        extraClients.forEach(ec => {
+            const clientName = ec.clientName || ec.name || ec.nome || '';
+            const whatsapp = ec.whatsapp || '';
+            
+            if (clientName && !allClients.find(c => c.clientName === clientName && c.whatsapp === whatsapp)) {
+                allClients.push({
+                    clientName: clientName,
+                    whatsapp: whatsapp,
+                    country: ec.country || ec.pais || ''
+                });
+            }
+        });
+    }
+    
+    return allClients.sort((a, b) => {
+        const nameA = a.clientName || '';
+        const nameB = b.clientName || '';
+        return nameA.localeCompare(nameB);
+    });
+}
+
+function updateClientsList(searchTerm = '') {
+    const tbody = document.getElementById('clientsTableBody');
+    tbody.innerHTML = '';
+    
+    const allClients = getAllClients().filter(c => {
+        if (!searchTerm) return true;
+        const term = searchTerm.toLowerCase();
+        return c.clientName.toLowerCase().includes(term) ||
+               c.whatsapp.includes(term) ||
+               c.country.toLowerCase().includes(term);
+    });
+    
+    allClients.forEach((client, index) => {
+        const row = tbody.insertRow();
+        row.innerHTML = `
+            <td data-label="Nome">${escapeHtml(client.clientName)}</td>
+            <td data-label="WhatsApp">${escapeHtml(client.whatsapp)}</td>
+            <td data-label="País">${escapeHtml(client.country)}</td>
+            <td data-label="Ações">
+                <button class="btn-action edit" title="Editar">
+                    <i class="fas fa-edit"></i>
+                </button>
+                <button class="btn-action delete" title="Excluir">
+                    <i class="fas fa-trash"></i>
+                </button>
+            </td>
+        `;
+        
+        row.querySelector('.btn-action.edit').addEventListener('click', () => {
+            editClient(index, client.clientName, client.whatsapp, client.country);
+        });
+        row.querySelector('.btn-action.delete').addEventListener('click', () => {
+            deleteClient(client.clientName, client.whatsapp);
+        });
+    });
+    
+    if (allClients.length === 0) {
+        tbody.innerHTML = '<tr><td colspan="4" style="text-align: center; padding: 30px; color: #718096;">Nenhum cliente encontrado</td></tr>';
+    }
+}
+
+function addNewClient() {
+    editingClientIndex = null;
+    document.getElementById('editClientTitle').textContent = 'Novo Cliente';
+    document.getElementById('editClientForm').reset();
+    document.getElementById('editClientModal').style.display = 'block';
+}
+
+function editClient(index, name, whatsapp, country) {
+    editingClientIndex = index;
+    document.getElementById('editClientTitle').textContent = 'Editar Cliente';
+    document.getElementById('editClientName').value = name;
+    document.getElementById('editClientWhatsapp').value = whatsapp;
+    document.getElementById('editClientCountry').value = country;
+    document.getElementById('editClientModal').style.display = 'block';
+}
+
+function saveClient(event) {
+    event.preventDefault();
+    
+    const clientName = document.getElementById('editClientName').value.trim();
+    const whatsapp = document.getElementById('editClientWhatsapp').value.trim();
+    const country = document.getElementById('editClientCountry').value;
+    
+    if (!clientName || !whatsapp || !country) {
+        showNotification('❌ Preencha todos os campos', 'error');
+        return;
+    }
+    
+    if (!validateWhatsApp(whatsapp)) {
+        showNotification('❌ Número de WhatsApp inválido', 'error');
+        return;
+    }
+    
+    const clientData = { clientName, whatsapp, country };
+    
+    if (editingClientIndex !== null) {
+        const allClients = getAllClients();
+        const oldClient = allClients[editingClientIndex];
+        
+        const idx = extraClients.findIndex(c => 
+            c.clientName === oldClient.clientName && c.whatsapp === oldClient.whatsapp
+        );
+        
+        if (idx !== -1) {
+            extraClients[idx] = clientData;
+        } else {
+            extraClients.push(clientData);
+        }
+        
+        showNotification('✅ Cliente atualizado com sucesso!', 'success');
+    } else {
+        extraClients.push(clientData);
+        showNotification('✅ Cliente adicionado com sucesso!', 'success');
+    }
+    
+    saveExtraClients();
+    updateClientsList();
+    setupAutocomplete();
+    closeEditClientModal();
+}
+
+function deleteClient(clientName, whatsapp) {
+    // Verificar se cliente tem reservas vinculadas
+    const reservasVinculadas = [];
+    
+    for (let unit in reservations) {
+        reservations[unit].forEach(r => {
+            if (r.clientName === clientName && r.whatsapp === whatsapp) {
+                reservasVinculadas.push({
+                    unit: unit,
+                    checkIn: r.checkIn,
+                    checkOut: r.checkOut,
+                    status: r.status,
+                    valorDevido: r.valorDevido
+                });
+            }
+        });
+    }
+    
+    // Se tem reservas vinculadas, mostrar detalhes e impedir exclusão
+    if (reservasVinculadas.length > 0) {
+        let msg = `❌ IMPOSSÍVEL EXCLUIR CLIENTE\n\n`;
+        msg += `Cliente: ${clientName}\n`;
+        msg += `WhatsApp: ${whatsapp}\n\n`;
+        msg += `Este cliente possui ${reservasVinculadas.length} reserva(s) vinculada(s):\n\n`;
+        
+        reservasVinculadas.forEach((r, index) => {
+            const days = Utils.calculateDays(r.checkIn, r.checkOut);
+            msg += `${index + 1}. ${r.unit}\n`;
+            msg += `   • Período: ${r.checkIn.toLocaleDateString('pt-BR')} - ${r.checkOut.toLocaleDateString('pt-BR')}\n`;
+            msg += `   • Diárias: ${days}\n`;
+            msg += `   • Status: ${r.status}\n`;
+            msg += `   • Valor: ${Utils.formatCurrency(r.valorDevido)}\n\n`;
+        });
+        
+        msg += `Para excluir este cliente, você deve primeiro:\n`;
+        msg += `1. Excluir todas as reservas vinculadas, OU\n`;
+        msg += `2. Alterar o nome/WhatsApp nas reservas existentes\n\n`;
+        msg += `IMPORTANTE: Não é possível excluir clientes com reservas ativas!`;
+        
+        alert(msg);
+        showNotification('⚠️ Cliente possui reservas vinculadas', 'warning', 5000);
+        return;
+    }
+    
+    // Se não tem reservas, confirmar exclusão
+    const confirmMsg = 
+        `Tem certeza que deseja excluir este cliente?\n\n` +
+        `Cliente: ${clientName}\n` +
+        `WhatsApp: ${whatsapp}\n\n` +
+        `✅ Este cliente NÃO possui reservas vinculadas.\n` +
+        `A exclusão é segura e pode ser realizada.\n\n` +
+        `Deseja continuar?`;
+    
+    if (!confirm(confirmMsg)) return;
+    
+    // Excluir da lista de clientes extras
+    const idx = extraClients.findIndex(c => 
+        c.clientName === clientName && c.whatsapp === whatsapp
+    );
+    
+    if (idx !== -1) {
+        extraClients.splice(idx, 1);
+        saveExtraClients();
+        updateClientsList();
+        setupAutocomplete();
+        showNotification('✅ Cliente excluído com sucesso!', 'success');
+        
+        console.log('Cliente excluído:', {
+            nome: clientName,
+            whatsapp: whatsapp,
+            timestamp: new Date().toISOString()
+        });
+    } else {
+        showNotification('⚠️ Cliente não encontrado na lista de extras', 'warning');
+    }
+}
+
+function closeEditClientModal() {
+    document.getElementById('editClientModal').style.display = 'none';
+    editingClientIndex = null;
+}
+
+function exportClients() {
+    const allClients = getAllClients();
+    let txt = 'NOME-WHATSAPP-PAIS\n';
+    allClients.forEach(c => {
+        txt += `${c.clientName}-${c.whatsapp}-${c.country}\n`;
+    });
+    
+    const blob = new Blob([txt], {type: 'text/plain;charset=utf-8'});
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = `clientes_${new Date().toISOString().split('T')[0]}.txt`;
+    a.click();
+    URL.revokeObjectURL(url);
+    showNotification('✅ Clientes exportados com sucesso!', 'success');
+}
+
+function importClientsFromTxt(e) {
+    const file = e.target.files[0];
+    if (!file) return;
+    
+    const reader = new FileReader();
+    reader.onload = (ev) => {
+        try {
+            const content = ev.target.result;
+            const lines = content.split(/\r?\n/).filter(line => line.trim() !== '' && !line.startsWith('NOME-WHATSAPP-PAIS'));
+            
+            let importedCount = 0;
+            
+            lines.forEach(line => {
+                const parts = line.split('-');
+                if (parts.length >= 3) {
+                    const country = parts.pop().trim().replace(/\r$/, '');
+                    const whatsapp = parts.pop().trim();
+                    const clientName = parts.join('-').trim();
+
+                    const clientData = {
+                        clientName: clientName,
+                        whatsapp: whatsapp,
+                        country: country
+                    };
+                    
+                    const exists = extraClients.find(c => 
+                        c.clientName.toLowerCase() === clientData.clientName.toLowerCase() &&
+                        c.whatsapp === clientData.whatsapp
+                    );
+                    
+                    if (!exists) {
+                        extraClients.push(clientData);
+                        importedCount++;
+                    }
+                }
+            });
+            
+            if (importedCount > 0) {
+                saveExtraClients();
+                setupAutocomplete();
+                updateClientsList();
+                showNotification(`✅ ${importedCount} novos clientes importados!`, 'success');
+            } else {
+                showNotification('⚠️ Nenhum novo cliente foi importado', 'warning');
+            }
+            
+        } catch (err) {
+            showNotification('❌ Erro ao importar arquivo', 'error');
+            console.error('Erro de importação TXT:', err);
+        }
+    };
+    reader.readAsText(file);
+}
+
+function setupAutocomplete() {
+    const datalist = document.getElementById('clientNameList');
+    datalist.innerHTML = '';
+    
+    const allClients = getAllClients();
+    allClients.forEach(c => {
+        const option = document.createElement('option');
+        option.value = c.clientName;
+        option.setAttribute('data-whatsapp', c.whatsapp);
+        option.textContent = `${c.clientName} - ${c.whatsapp}`;
+        datalist.appendChild(option);
+    });
+}
+
+document.getElementById('clientName').addEventListener('change', (e) => {
+    const selectedName = e.target.value;
+    const allClients = getAllClients();
+    const client = allClients.find(c => c.clientName === selectedName);
+    
+    if (client) {
+        document.getElementById('whatsapp').value = client.whatsapp;
+        document.getElementById('country').value = client.country;
+    }
+});
+
+document.getElementById('searchClients').addEventListener('input', (e) => {
+    updateClientsList(e.target.value);
+});
+
+// ==================== DASHBOARD ====================
+
+function showDashboard() {
+    const modal = document.getElementById('dashboardModal');
+    const content = document.getElementById('dashboardContent');
+    
+    let html = '<h3 style="margin-bottom: 20px; color: #2d3748;">📊 Análise Detalhada</h3>';
+    html += '<button class="btn btn-secondary" onclick="sendFaxinasWhatsApp()" style="float: right; margin-top: -50px;"><i class="fab fa-whatsapp"></i> Enviar Lista</button>';
+    
+    html += '<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 20px; margin-top: 20px;">';
+    
+    for (let unit in reservations) {
+        const unitName = unit === 'UN01' ? 'Unidade 01' : unit === 'UN02' ? 'Unidade 02' : 'Unidade 03';
+        const reservs = reservations[unit];
+        
+        let totalDays = 0;
+        let totalRev = 0;
+        let totalPaid = 0;
+        
+        const hoje = new Date();
+        hoje.setHours(0, 0, 0, 0);
+        
+        let faxPend = 0;
+        let faxReal = 0;
+        
+        reservs.forEach(r => {
+            totalDays += Utils.calculateDays(r.checkIn, r.checkOut);
+            totalRev += r.valorDevido || 0;
+            totalPaid += r.valorPago || 0;
+            
+            if (r.checkOut < hoje) {
+                faxReal++;
+            } else {
+                faxPend++;
+            }
+        });
+        
+        const pend = totalRev - totalPaid;
+        
+        html += `
+            <div style="background: white; padding: 20px; border-radius: 12px; border: 2px solid #e2e8f0;">
+                <h4 style="color: #2d3748; margin-bottom: 15px; display: flex; align-items: center; gap: 8px;">
+                    <i class="fas fa-home" style="color: #4299e1;"></i> ${unitName}
+                </h4>
+                <div style="display: flex; justify-content: space-between; margin-bottom: 10px;">
+                    <span style="color: #718096; font-size: 0.9rem;">Reservas</span>
+                    <span style="font-weight: 600; color: #2d3748;">${reservs.length}</span>
+                </div>
+                <div style="display: flex; justify-content: space-between; margin-bottom: 10px;">
+                    <span style="color: #718096; font-size: 0.9rem;">Diárias</span>
+                    <span style="font-weight: 600; color: #2d3748;">${Math.round(totalDays)}</span>
+                </div>
+                <div style="display: flex; justify-content: space-between; margin-bottom: 10px;">
+                    <span style="color: #718096; font-size: 0.9rem;">Faxinas Pendentes</span>
+                    <span style="font-weight: 600; color: #ed8936;">${faxPend}</span>
+                </div>
+                <div style="display: flex; justify-content: space-between; margin-bottom: 15px; padding-bottom: 15px; border-bottom: 1px solid #f7fafc;">
+                    <span style="color: #718096; font-size: 0.9rem;">Faxinas Realizadas</span>
+                    <span style="font-weight: 600; color: #48bb78;">${faxReal}</span>
+                </div>
+                <div style="display: flex; justify-content: space-between; margin-bottom: 10px;">
+                    <span style="color: #718096; font-size: 0.9rem;">Receita Prevista</span>
+                    <span style="font-weight: 600; color: #2d3748;">${Utils.formatCurrency(totalRev)}</span>
+                </div>
+                <div style="display: flex; justify-content: space-between; margin-bottom: 10px;">
+                    <span style="color: #718096; font-size: 0.9rem;">Receita Recebida</span>
+                    <span style="font-weight: 600; color: #48bb78;">${Utils.formatCurrency(totalPaid)}</span>
+                </div>
+                <div style="display: flex; justify-content: space-between; padding-top: 10px; border-top: 1px solid #f7fafc;">
+                    <span style="color: #718096; font-size: 0.9rem; font-weight: 600;">Saldo Pendente</span>
+                    <span style="font-weight: 700; font-size: 1.1rem; color: ${pend > 0 ? '#ed8936' : '#48bb78'};">${Utils.formatCurrency(pend)}</span>
+                </div>
+            </div>
+        `;
+    }
+    
+    html += '</div>';
+    
+    content.innerHTML = html;
+    modal.style.display = 'block';
+}
+
+function closeDashboard() {
+    document.getElementById('dashboardModal').style.display = 'none';
+}
+
+// ==================== LISTA DE FAXINAS ====================
+
+function showFaxinasList() {
+    const modal = document.getElementById('faxinasModal');
+    const content = document.getElementById('faxinasContent');
+    
+    let html = '<div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">';
+    html += '<h3 style="margin: 0; color: #2d3748;">📋 Controle de Faxinas por Unidade</h3>';
+    html += '<div style="display: flex; gap: 10px;">';
+    html += '<button class="btn btn-secondary" onclick="exportFaxinasList()" style="padding: 8px 16px;"><i class="fas fa-download"></i> Exportar</button>';
+    html += '<button class="btn btn-secondary" onclick="sendFaxinasListWhatsApp()" style="padding: 8px 16px;"><i class="fab fa-whatsapp"></i> Enviar</button>';
+    html += '</div></div>';
+    
+    const hoje = new Date();
+    hoje.setHours(0, 0, 0, 0);
+    
+    // Filtros
+    html += '<div style="background: #f7fafc; padding: 15px; border-radius: 10px; margin-bottom: 20px;">';
+    html += '<div style="display: flex; gap: 15px; flex-wrap: wrap; align-items: center;">';
+    html += '<label style="display: flex; align-items: center; gap: 8px;">';
+    html += '<input type="radio" name="faxinaFilter" value="all" checked onchange="filterFaxinas(this.value)"> Todas';
+    html += '</label>';
+    html += '<label style="display: flex; align-items: center; gap: 8px;">';
+    html += '<input type="radio" name="faxinaFilter" value="pending" onchange="filterFaxinas(this.value)"> <span style="color: #ed8936;">⏳ Pendentes</span>';
+    html += '</label>';
+    html += '<label style="display: flex; align-items: center; gap: 8px;">';
+    html += '<input type="radio" name="faxinaFilter" value="done" onchange="filterFaxinas(this.value)"> <span style="color: #48bb78;">✅ Realizadas</span>';
+    html += '</label>';
+    html += '</div></div>';
+    
+    html += '<div id="faxinasListContent">';
+    
+    let totalPend = 0;
+    let totalReal = 0;
+    
+    for (let unit in reservations) {
+        if (reservations[unit].length === 0) continue;
+        
+        const unitName = unit === 'UN01' ? 'Unidade 01' : unit === 'UN02' ? 'Unidade 02' : 'Unidade 03';
+        
+        html += `<div class="faxina-unit" data-unit="${unit}" style="background: white; border-radius: 12px; padding: 20px; margin-bottom: 20px; border: 2px solid #e2e8f0;">`;
+        html += `<h4 style="color: #2d3748; margin-bottom: 15px; display: flex; align-items: center; gap: 8px;">`;
+        html += `<i class="fas fa-home" style="color: #4299e1;"></i> ${unitName}</h4>`;
+        
+        let pendentes = [];
+        let realizadas = [];
+        
+        reservations[unit].forEach(r => {
+            const faxinaData = {
+                date: r.checkOut,
+                dateStr: r.checkOut.toLocaleDateString('pt-BR'),
+                cliente: r.clientName,
+                whatsapp: r.whatsapp,
+                checkIn: r.checkIn.toLocaleDateString('pt-BR'),
+                checkOut: r.checkOut.toLocaleDateString('pt-BR'),
+                days: Utils.calculateDays(r.checkIn, r.checkOut),
+                status: r.status
+            };
+            
+            if (r.checkOut < hoje) {
+                realizadas.push(faxinaData);
+            } else {
+                pendentes.push(faxinaData);
+            }
+        });
+        
+        pendentes.sort((a, b) => a.date - b.date);
+        realizadas.sort((a, b) => b.date - a.date);
+        
+        // Pendentes
+        if (pendentes.length > 0) {
+            html += `<div class="faxina-section faxina-pending" style="margin-bottom: 15px;">`;
+            html += `<div style="background: #fef5e7; padding: 10px; border-radius: 8px; border-left: 4px solid #ed8936; margin-bottom: 10px;">`;
+            html += `<strong style="color: #ed8936;">⏳ PENDENTES (${pendentes.length})</strong>`;
+            html += `</div>`;
+            html += `<div style="display: grid; gap: 10px;">`;
+            
+            pendentes.forEach(f => {
+                const diasRestantes = Math.ceil((f.date - hoje) / (1000 * 60 * 60 * 24));
+                const urgente = diasRestantes <= 3;
+                
+                html += `<div style="background: #fffaf0; padding: 12px; border-radius: 8px; border: 1px solid #fed7aa;">`;
+                html += `<div style="display: flex; justify-content: space-between; align-items: start; flex-wrap: wrap; gap: 10px;">`;
+                html += `<div style="flex: 1; min-width: 200px;">`;
+                html += `<div style="font-weight: 600; color: #2d3748; margin-bottom: 4px;">${escapeHtml(f.cliente)}</div>`;
+                html += `<div style="font-size: 0.9rem; color: #718096;">`;
+                html += `📅 Check-out: ${f.checkOut} | 🛏️ ${f.days} diária(s)`;
+                html += `</div>`;
+                html += `<div style="font-size: 0.85rem; color: #718096; margin-top: 4px;">`;
+                html += `📱 ${escapeHtml(f.whatsapp)}`;
+                html += `</div>`;
+                html += `</div>`;
+                html += `<div style="text-align: right;">`;
+                if (urgente) {
+                    html += `<span style="background: #fed7d7; color: #c53030; padding: 4px 12px; border-radius: 6px; font-size: 0.85rem; font-weight: 600;">🔴 ${diasRestantes} dia(s)</span>`;
+                } else {
+                    html += `<span style="background: #e6f2ff; color: #2c5aa0; padding: 4px 12px; border-radius: 6px; font-size: 0.85rem; font-weight: 600;">${diasRestantes} dia(s)</span>`;
+                }
+                html += `</div>`;
+                html += `</div>`;
+                html += `</div>`;
+            });
+            
+            html += `</div></div>`;
+            totalPend += pendentes.length;
+        }
+        
+        // Realizadas
+        if (realizadas.length > 0) {
+            html += `<div class="faxina-section faxina-done" style="margin-top: 15px;">`;
+            html += `<div style="background: #f0fdf4; padding: 10px; border-radius: 8px; border-left: 4px solid #48bb78; margin-bottom: 10px;">`;
+            html += `<strong style="color: #48bb78;">✅ REALIZADAS (${realizadas.length})</strong>`;
+            html += `</div>`;
+            html += `<div style="display: grid; gap: 10px;">`;
+            
+            realizadas.forEach(f => {
+                html += `<div style="background: #f9fafb; padding: 12px; border-radius: 8px; border: 1px solid #e5e7eb;">`;
+                html += `<div style="display: flex; justify-content: space-between; align-items: start; flex-wrap: wrap; gap: 10px;">`;
+                html += `<div style="flex: 1; min-width: 200px;">`;
+                html += `<div style="font-weight: 600; color: #2d3748; margin-bottom: 4px;">${escapeHtml(f.cliente)}</div>`;
+                html += `<div style="font-size: 0.9rem; color: #718096;">`;
+                html += `📅 Check-out: ${f.checkOut} | 🛏️ ${f.days} diária(s)`;
+                html += `</div>`;
+                html += `</div>`;
+                html += `<div>`;
+                html += `<span style="background: #d1fae5; color: #065f46; padding: 4px 12px; border-radius: 6px; font-size: 0.85rem; font-weight: 600;">✓ Concluída</span>`;
+                html += `</div>`;
+                html += `</div>`;
+                html += `</div>`;
+            });
+            
+            html += `</div></div>`;
+            totalReal += realizadas.length;
+        }
+        
+        html += `</div>`;
+    }
+    
+    html += '</div>';
+    
+    // Resumo
+    html += '<div style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white; padding: 20px; border-radius: 12px; margin-top: 20px;">';
+    html += '<h4 style="margin: 0 0 15px 0; color: white;">📊 Resumo Geral</h4>';
+    html += '<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 15px;">';
+    html += `<div style="text-align: center;">`;
+    html += `<div style="font-size: 2rem; font-weight: 700;">${totalPend}</div>`;
+    html += `<div style="font-size: 0.9rem; opacity: 0.9;">Pendentes</div>`;
+    html += `</div>`;
+    html += `<div style="text-align: center;">`;
+    html += `<div style="font-size: 2rem; font-weight: 700;">${totalReal}</div>`;
+    html += `<div style="font-size: 0.9rem; opacity: 0.9;">Realizadas</div>`;
+    html += `</div>`;
+    html += `<div style="text-align: center;">`;
+    html += `<div style="font-size: 2rem; font-weight: 700;">${totalPend + totalReal}</div>`;
+    html += `<div style="font-size: 0.9rem; opacity: 0.9;">Total</div>`;
+    html += `</div>`;
+    html += '</div></div>';
+    
+    content.innerHTML = html;
+    modal.style.display = 'block';
+}
+
+function closeFaxinasList() {
+    document.getElementById('faxinasModal').style.display = 'none';
+}
+
+function filterFaxinas(filter) {
+    const units = document.querySelectorAll('.faxina-unit');
+    
+    units.forEach(unit => {
+        const pending = unit.querySelector('.faxina-pending');
+        const done = unit.querySelector('.faxina-done');
+        
+        if (filter === 'all') {
+            if (pending) pending.style.display = 'block';
+            if (done) done.style.display = 'block';
+        } else if (filter === 'pending') {
+            if (pending) pending.style.display = 'block';
+            if (done) done.style.display = 'none';
+        } else if (filter === 'done') {
+            if (pending) pending.style.display = 'none';
+            if (done) done.style.display = 'block';
+        }
+    });
+}
+
+function exportFaxinasList() {
+    const hoje = new Date();
+    hoje.setHours(0, 0, 0, 0);
+    
+    let txt = '═══════════════════════════════════════════════════════════\n';
+    txt += '      LISTA DE FAXINAS - CACHOEIRA DO BOM JESUS\n';
+    txt += '═══════════════════════════════════════════════════════════\n';
+    txt += `Gerado em: ${new Date().toLocaleString('pt-BR')}\n`;
+    txt += '═══════════════════════════════════════════════════════════\n\n';
+    
+    let totalPend = 0;
+    let totalReal = 0;
+    
+    for (let unit in reservations) {
+        if (reservations[unit].length === 0) continue;
+        
+        txt += `━━━ ${unit} ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━\n\n`;
+        
+        let pendentes = [];
+        let realizadas = [];
+        
+        reservations[unit].forEach(r => {
+            if (r.checkOut < hoje) {
+                realizadas.push(r);
+            } else {
+                pendentes.push(r);
+            }
+        });
+        
+        pendentes.sort((a, b) => a.checkOut - b.checkOut);
+        
+        if (pendentes.length > 0) {
+            txt += `  ⏳ FAXINAS PENDENTES (${pendentes.length}):\n\n`;
+            pendentes.forEach(r => {
+                const days = Utils.calculateDays(r.checkIn, r.checkOut);
+                const diasRestantes = Math.ceil((r.checkOut - hoje) / (1000 * 60 * 60 * 24));
+                txt += `    • ${r.checkOut.toLocaleDateString('pt-BR')} - ${r.clientName}\n`;
+                txt += `      ${r.whatsapp} | ${days} diária(s) | Falta(m): ${diasRestantes} dia(s)\n\n`;
+            });
+            totalPend += pendentes.length;
+        }
+        
+        if (realizadas.length > 0) {
+            txt += `  ✅ FAXINAS REALIZADAS (${realizadas.length}):\n\n`;
+            realizadas.forEach(r => {
+                const days = Utils.calculateDays(r.checkIn, r.checkOut);
+                txt += `    • ${r.checkOut.toLocaleDateString('pt-BR')} - ${r.clientName}\n`;
+                txt += `      ${r.whatsapp} | ${days} diária(s)\n\n`;
+            });
+            totalReal += realizadas.length;
+        }
+    }
+    
+    txt += '═══════════════════════════════════════════════════════════\n';
+    txt += `  RESUMO: ⏳ ${totalPend} pendentes | ✅ ${totalReal} realizadas | 📋 ${totalPend + totalReal} total\n`;
+    txt += '═══════════════════════════════════════════════════════════\n';
+    
+    const blob = new Blob([txt], {type: 'text/plain;charset=utf-8'});
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = `faxinas_${new Date().toISOString().split('T')[0]}.txt`;
+    a.click();
+    URL.revokeObjectURL(url);
+    showNotification('✅ Lista de faxinas exportada com sucesso!', 'success');
+}
+
+function sendFaxinasListWhatsApp() {
+    const num = prompt('Digite o número do WhatsApp (com código do país):', '5548999999999');
+    if (!num) return;
+    
+    const hoje = new Date();
+    hoje.setHours(0, 0, 0, 0);
+    
+    let msg = '🧹 *LISTA DE FAXINAS - CACHOEIRA DO BOM JESUS*\n\n';
+    msg += `📅 ${new Date().toLocaleDateString('pt-BR')} às ${new Date().toLocaleTimeString('pt-BR')}\n\n`;
+    
+    let totalPend = 0;
+    let totalReal = 0;
+    
+    for (let unit in reservations) {
+        if (reservations[unit].length === 0) continue;
+        
+        msg += `━━━━━━━━━━━━━━━━━\n🏠 *${unit}*\n━━━━━━━━━━━━━━━━━\n\n`;
+        
+        let pendentes = [];
+        let realizadas = [];
+        
+        reservations[unit].forEach(r => {
+            if (r.checkOut < hoje) {
+                realizadas.push(r);
+            } else {
+                pendentes.push(r);
+            }
+        });
+        
+        pendentes.sort((a, b) => a.checkOut - b.checkOut);
+        
+        if (pendentes.length > 0) {
+            msg += `*PENDENTES (${pendentes.length}):*\n`;
+            pendentes.forEach(r => {
+                const diasRestantes = Math.ceil((r.checkOut - hoje) / (1000 * 60 * 60 * 24));
+                msg += `⏳ ${r.checkOut.toLocaleDateString('pt-BR')} - ${r.clientName} (${diasRestantes}d)\n`;
+            });
+            msg += '\n';
+            totalPend += pendentes.length;
+        }
+        
+        if (realizadas.length > 0) {
+            msg += `*REALIZADAS (${realizadas.length}):*\n`;
+            realizadas.forEach(r => {
+                msg += `✅ ${r.checkOut.toLocaleDateString('pt-BR')} - ${r.clientName}\n`;
+            });
+            msg += '\n';
+            totalReal += realizadas.length;
+        }
+    }
+    
+    msg += `━━━━━━━━━━━━━━━━━\n📊 *RESUMO*\n━━━━━━━━━━━━━━━━━\n`;
+    msg += `⏳ Pendentes: ${totalPend}\n✅ Realizadas: ${totalReal}\n📋 Total: ${totalPend + totalReal}`;
+    
+    window.open(`https://api.whatsapp.com/send?phone=${num}&text=${encodeURIComponent(msg)}`, '_blank');
+    showNotification('✅ Abrindo WhatsApp...', 'success');
+}
+
+function sendFaxinasWhatsApp() {
+    const num = prompt('Digite o número do WhatsApp (com código do país):', '5548999999999');
+    if (!num) return;
+    
+    let msg = '🧹 *LISTA DE FAXINAS - CACHOEIRA DO BOM JESUS*\n\n';
+    msg += `📅 Gerado em: ${new Date().toLocaleDateString('pt-BR')} às ${new Date().toLocaleTimeString('pt-BR')}\n\n`;
+    
+    const hoje = new Date();
+    hoje.setHours(0, 0, 0, 0);
+    
+    let totalReal = 0;
+    let totalPend = 0;
+    
+    for (let unit in reservations) {
+        if (reservations[unit].length === 0) continue;
+        
+        msg += `━━━━━━━━━━━━━━━━━\n🏠 *${unit}*\n━━━━━━━━━━━━━━━━━\n\n`;
+        
+        let pend = [];
+        let real = [];
+        
+        reservations[unit].forEach(r => {
+            const str = r.checkOut.toLocaleDateString('pt-BR');
+            if (r.checkOut < hoje) {
+                real.push(`✅ ${str} - ${r.clientName}`);
+            } else {
+                pend.push({ date: r.checkOut, text: `⏳ ${str} - ${r.clientName}` });
+            }
+        });
+        
+        pend.sort((a, b) => a.date - b.date);
+        
+        if (pend.length > 0) {
+            msg += `*PENDENTES (${pend.length}):*\n`;
+            pend.forEach(p => msg += p.text + '\n');
+            msg += '\n';
+            totalPend += pend.length;
+        }
+        
+        if (real.length > 0) {
+            msg += `*REALIZADAS (${real.length}):*\n`;
+            real.forEach(r => msg += r + '\n');
+            msg += '\n';
+            totalReal += real.length;
+        }
+    }
+    
+    msg += `━━━━━━━━━━━━━━━━━\n📊 *RESUMO*\n━━━━━━━━━━━━━━━━━\n`;
+    msg += `✅ Realizadas: ${totalReal}\n⏳ Pendentes: ${totalPend}\n📋 Total: ${totalReal + totalPend}`;
+    
+    window.open(`https://api.whatsapp.com/send?phone=${num}&text=${encodeURIComponent(msg)}`, '_blank');
+}
+
+// ==================== RELATÓRIOS ====================
+
+function generateReport() {
+    let report = '═══════════════════════════════════════════════════════════\n';
+    report += '      RELATÓRIO DE GESTÃO - CACHOEIRA DO BOM JESUS\n';
+    report += '═══════════════════════════════════════════════════════════\n';
+    report += `Temporada Verão 2025/2026\n`;
+    report += `Gerado em: ${new Date().toLocaleString('pt-BR')}\n`;
+    report += '═══════════════════════════════════════════════════════════\n\n';
+
+    let totalRes = 0;
+    let totalDays = 0;
+    let totalRev = 0;
+    let totalPaid = 0;
+
+    for (let unit in reservations) {
+        totalRes += reservations[unit].length;
+        reservations[unit].forEach(r => {
+            const days = Utils.calculateDays(r.checkIn, r.checkOut);
+            totalDays += days;
+            totalRev += r.valorDevido || 0;
+            totalPaid += r.valorPago || 0;
+        });
+    }
+
+    // Calcular totais por unidade
+    const totaisPorUnidade = {};
+    for (let unit in reservations) {
+        totaisPorUnidade[unit] = {
+            reservas: reservations[unit].length,
+            diarias: 0,
+            receita: 0,
+            recebido: 0,
+            saldo: 0
+        };
+        reservations[unit].forEach(r => {
+            const days = Utils.calculateDays(r.checkIn, r.checkOut);
+            totaisPorUnidade[unit].diarias += days;
+            totaisPorUnidade[unit].receita += r.valorDevido || 0;
+            totaisPorUnidade[unit].recebido += r.valorPago || 0;
+        });
+        totaisPorUnidade[unit].saldo = totaisPorUnidade[unit].receita - totaisPorUnidade[unit].recebido;
+    }
+
+    report += '┌─────────────────────────────────────────────────────────┐\n';
+    report += '│                 ESTATÍSTICAS GERAIS                     │\n';
+    report += '└─────────────────────────────────────────────────────────┘\n\n';
+    report += `  📊 Total de Reservas: ${totalRes}\n`;
+    report += `  🛏️  Total de Diárias: ${Math.round(totalDays)}\n`;
+    report += `  📈 Taxa de Ocupação: ${Math.round((totalDays / (3 * 212)) * 100)}%\n`;
+    report += `  💰 Receita Prevista: ${Utils.formatCurrency(totalRev)}\n`;
+    report += `  ✅ Receita Recebida: ${Utils.formatCurrency(totalPaid)}\n`;
+    report += `  ⏳ Saldo Pendente: ${Utils.formatCurrency(totalRev - totalPaid)}\n\n`;
+
+    report += '┌─────────────────────────────────────────────────────────┐\n';
+    report += '│               TOTAIS POR UNIDADE                       │\n';
+    report += '└─────────────────────────────────────────────────────────┘\n\n';
+    
+    for (let unit of ['UN01', 'UN02', 'UN03']) {
+        const t = totaisPorUnidade[unit];
+        if (!t || t.reservas === 0) {
+            report += `  🏠 ${unit}: Sem reservas\n\n`;
+            continue;
+        }
+        report += `  🏠 ${unit}\n`;
+        report += `     • Reservas: ${t.reservas}\n`;
+        report += `     • Diárias: ${Math.round(t.diarias)}\n`;
+        report += `     • Receita Prevista: ${Utils.formatCurrency(t.receita)}\n`;
+        report += `     • Receita Recebida: ${Utils.formatCurrency(t.recebido)}\n`;
+        report += `     • Saldo Pendente: ${Utils.formatCurrency(t.saldo)}\n\n`;
+    }
+
+
+    report += '┌─────────────────────────────────────────────────────────┐\n';
+    report += '│                  CONTROLE DE FAXINAS                    │\n';
+    report += '└─────────────────────────────────────────────────────────┘\n\n';
+    
+    const hoje = new Date();
+    hoje.setHours(0, 0, 0, 0);
+    
+    let totalFaxReal = 0;
+    let totalFaxPend = 0;
+    
+    for (let unit in reservations) {
+        if (reservations[unit].length === 0) continue;
+        
+        report += `━━━ ${unit} ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━\n\n`;
+        
+        let faxReal = [];
+        let faxPend = [];
+        
+        reservations[unit].forEach(r => {
+            if (r.checkOut < hoje) {
+                faxReal.push(r);
+            } else {
+                faxPend.push(r);
+            }
+        });
+        
+        faxPend.sort((a, b) => a.checkOut - b.checkOut);
+        
+        if (faxPend.length > 0) {
+            report += `  ⏳ FAXINAS PENDENTES (${faxPend.length}):\n\n`;
+            faxPend.forEach(r => {
+                report += `    • ${r.checkOut.toLocaleDateString('pt-BR')} - ${r.clientName}\n`;
+            });
+            report += '\n';
+        }
+        
+        if (faxReal.length > 0) {
+            report += `  ✅ FAXINAS REALIZADAS (${faxReal.length}):\n\n`;
+            faxReal.forEach(r => {
+                report += `    • ${r.checkOut.toLocaleDateString('pt-BR')} - ${r.clientName}\n`;
+            });
+            report += '\n';
+        }
+        
+        totalFaxReal += faxReal.length;
+        totalFaxPend += faxPend.length;
+    }
+    
+    report += `  RESUMO: ✅ ${totalFaxReal} realizadas | ⏳ ${totalFaxPend} pendentes\n\n`;
+
+    report += '┌─────────────────────────────────────────────────────────┐\n';
+    report += '│            DETALHAMENTO POR UNIDADE                     │\n';
+    report += '└─────────────────────────────────────────────────────────┘\n\n';
+
+    for (let unit in reservations) {
+        if (reservations[unit].length === 0) continue;
+        
+        report += `━━━ ${unit} ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━\n\n`;
+        
+        reservations[unit].forEach(r => {
+            const days = Utils.calculateDays(r.checkIn, r.checkOut);
+            const saldo = Utils.calculateBalance(r.valorDevido, r.valorPago);
+            
+            report += `  👤 ${r.clientName}\n`;
+            report += `     📱 WhatsApp: ${r.whatsapp}\n`;
+            report += `     🌍 País: ${r.country}\n`;
+            report += `     📅 Check-in: ${r.checkIn.toLocaleDateString('pt-BR')}\n`;
+            report += `     📅 Check-out: ${r.checkOut.toLocaleDateString('pt-BR')}\n`;
+            report += `     🛏️  Diárias: ${days} | Status: ${r.status}\n`;
+            report += `     📅 Sinal Pago: ${Utils.formatDate(r.dataSinal)}\n`;
+            report += `     💰 Valor Devido: ${Utils.formatCurrency(r.valorDevido)}\n`;
+            report += `     ✅ Valor Pago: ${Utils.formatCurrency(r.valorPago)}\n`;
+            report += `     ⏳ Saldo: ${Utils.formatCurrency(saldo)}\n`;
+            if (r.observacoes) {
+                report += `     📝 Observações: ${r.observacoes}\n`;
+            }
+            report += `\n`;
+        });
+    }
+    
+    report += '═══════════════════════════════════════════════════════════\n';
+    report += '                    FIM DO RELATÓRIO\n';
+    report += '═══════════════════════════════════════════════════════════\n';
+    
+    const blob = new Blob([report], {type: 'text/plain;charset=utf-8'});
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = `relatorio_${new Date().toISOString().split('T')[0]}.txt`;
+    a.click();
+    URL.revokeObjectURL(url);
+    showNotification('✅ Relatório gerado com sucesso!', 'success');
+}
+
+// ==================== IMPORTAR/EXPORTAR ====================
+
+function exportData() {
+    const blob = new Blob([JSON.stringify(reservations, null, 2)], {type: 'application/json'});
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = `backup_reservas_${new Date().toISOString().split('T')[0]}_${Date.now()}.json`;
+    a.click();
+    URL.revokeObjectURL(url);
+    showNotification('✅ Backup exportado com sucesso!', 'success');
+}
+
+function importData(e) {
+    const file = e.target.files[0];
+    if (!file) return;
+    
+    const reader = new FileReader();
+    reader.onload = async (ev) => {
+        try {
+            const data = JSON.parse(ev.target.result);
+            
+            // Garantir que temos a estrutura correta
+            const processedData = {
+                UN01: [],
+                UN02: [],
+                UN03: []
+            };
+            let clientsData = [];
+            
+            // FORMATO 1: Backup antigo com "reservas" (array único) e "contatos"
+            if (data.reservas && Array.isArray(data.reservas)) {
+                console.log('📥 Importando formato antigo (reservas + contatos)...');
+                
+                // Processar reservas - separar por unidade
+                data.reservas.forEach(r => {
+                    const unit = r.unidade; // UN01, UN02, UN03
+                    if (processedData[unit]) {
+                        // Converter datas com cuidado
+                        const checkinStr = r.checkin || r.checkIn;
+                        const checkoutStr = r.checkout || r.checkOut;
+                        
+                        // Criar datas adicionando T00:00:00 para evitar problemas de timezone
+                        const checkInDate = new Date(checkinStr + 'T00:00:00');
+                        const checkOutDate = new Date(checkoutStr + 'T00:00:00');
+                        
+                        // Verificar se as datas são válidas
+                        if (isNaN(checkInDate.getTime()) || isNaN(checkOutDate.getTime())) {
+                            console.warn(`Data inválida para reserva ${r.nome}: ${checkinStr} - ${checkoutStr}`);
+                            return; // Pular esta reserva
+                        }
+                        
+                        processedData[unit].push({
+                            id: r.id || generateUniqueId(),
+                            clientName: r.nome,
+                            whatsapp: r.whatsapp,
+                            country: r.pais,
+                            unit: r.unidade,
+                            checkIn: checkInDate,
+                            checkOut: checkOutDate,
+                            status: r.status,
+                            valorDevido: r.valor || 0,
+                            valorPago: r.valorSinal || 0,
+                            dataSinal: r.dataPagamento || '',
+                            observacoes: r.observacoes || '',
+                            faxinaStatus: r.faxinaStatus || 'pendente'
+                        });
+                    }
+                });
+                
+                // Processar contatos como clientes extras
+                if (data.contatos && Array.isArray(data.contatos)) {
+                    clientsData = data.contatos.map(c => ({
+                        name: c.nome,
+                        whatsapp: c.whatsapp,
+                        country: c.pais
+                    }));
+                }
+            }
+            // FORMATO 2: Backup novo com "reservations" (objeto por unidade)
+            else if (data.reservations) {
+                console.log('📥 Importando formato novo (reservations)...');
+                
+                for (let unit of ['UN01', 'UN02', 'UN03']) {
+                    if (data.reservations[unit] && Array.isArray(data.reservations[unit])) {
+                        processedData[unit] = data.reservations[unit].map(r => ({
+                            ...r,
+                            checkIn: new Date(r.checkIn),
+                            checkOut: new Date(r.checkOut)
+                        }));
+                    }
+                }
+                
+                if (data.extraClients && Array.isArray(data.extraClients)) {
+                    clientsData = data.extraClients;
+                }
+            }
+            // FORMATO 3: Estrutura direta {UN01: [], UN02: [], UN03: []}
+            else if (data.UN01 || data.UN02 || data.UN03) {
+                console.log('📥 Importando formato direto (UN01/UN02/UN03)...');
+                
+                for (let unit of ['UN01', 'UN02', 'UN03']) {
+                    if (data[unit] && Array.isArray(data[unit])) {
+                        processedData[unit] = data[unit].map(r => ({
+                            ...r,
+                            checkIn: new Date(r.checkIn),
+                            checkOut: new Date(r.checkOut)
+                        }));
+                    }
+                }
+            }
+            
+            reservations = processedData;
+            
+            // Importar clientes se existirem
+            if (clientsData && clientsData.length > 0) {
+                extraClients = clientsData;
+            }
+            
+            // Salvar dados (criptografados se houver senha)
+            if (currentPassword) {
+                await saveEncryptedData();
+                await saveEncryptedClients();
+            } else {
+                saveData();
+                saveExtraClients();
+            }
+            
+            updateAllCalendars();
+            updateStats();
+            updateReservationsList();
+            setupAutocomplete();
+            
+            const totalReservations = processedData.UN01.length + processedData.UN02.length + processedData.UN03.length;
+            showNotification(`✅ ${totalReservations} reservas importadas com sucesso!`, 'success');
+            
+            console.log('✅ Importação concluída:', {
+                UN01: processedData.UN01.length,
+                UN02: processedData.UN02.length,
+                UN03: processedData.UN03.length,
+                clientes: clientsData.length
+            });
+            
+        } catch (err) {
+            showNotification('❌ Erro ao importar dados', 'error');
+            console.error('Erro de importação:', err);
+        }
+    };
+    reader.readAsText(file);
+}
+
+function clearAllData() {
+    if (!confirm('⚠️ ATENÇÃO: Isso irá apagar TODOS os dados!\n\nTem certeza que deseja continuar?\n\nRecomendamos fazer um backup antes.')) {
+        return;
+    }
+    
+    if (!confirm('CONFIRMAÇÃO FINAL: Todos os dados serão perdidos permanentemente!')) {
+        return;
+    }
+    
+    reservations = { UN01: [], UN02: [], UN03: [] };
+    extraClients = [];
+    saveData();
+    saveExtraClients();
+    updateAllCalendars();
+    updateStats();
+    updateReservationsList();
+    setupAutocomplete();
+    showNotification('✅ Todos os dados foram limpos', 'success');
+}
+
+// ==================== EVENT LISTENERS ====================
+
+document.getElementById('fileImportInput').addEventListener('change', importData);
+document.getElementById('fileImportClientsInput').addEventListener('change', importClientsFromTxt);
+
+// Fechar modais ao clicar fora
+window.onclick = function(event) {
+    const modals = ['reservationModal', 'dashboardModal', 'faxinasModal', 'clientsModal', 'editClientModal'];
+    modals.forEach(modalId => {
+        const modal = document.getElementById(modalId);
+        if (event.target === modal) {
+            modal.style.display = 'none';
+        }
+    });
+};
+
+// Fechar modais com ESC
+document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') {
+        closeModal();
+        closeDashboard();
+        closeFaxinasList();
+        closeClientsManager();
+        closeEditClientModal();
+    }
+});
+
+// ==================== INICIALIZAÇÃO ====================
+
+function initializeSystem() {
+    console.log('🚀 Inicializando Sistema de Gerenciamento de Reservas v3.3.0 - Com Segurança...');
+    
+    if (!StorageManager.isAvailable()) {
+        alert('⚠️ ATENÇÃO: O armazenamento local não está disponível.\nOs dados não serão salvos entre sessões.');
+    }
+    
+    // Verificar se o navegador suporta Web Crypto API
+    if (!window.crypto || !window.crypto.subtle) {
+        alert('⚠️ ATENÇÃO: Seu navegador não suporta criptografia.\nPor favor, use um navegador moderno (Chrome, Firefox, Edge).');
+        return;
+    }
+    
+    // Iniciar sistema de segurança
+    checkSecuritySetup();
+}
+
+// Executar inicialização quando o DOM estiver pronto
+if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', initializeSystem);
+} else {
+    initializeSystem();
+}
+
+console.log('📝 Sistema de Gerenciamento de Reservas - Versão 3.3.0 - Com Criptografia e Backup Automático');
+console.log('✅ Melhorias implementadas: Criptografia AES-256, Backup Automático, Proteção por Senha');
+</script>
+
+<script>
+if ("serviceWorker" in navigator) {
+  navigator.serviceWorker.register("service-worker.js");
+}
+</script>
+
+<script>
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', () => {
+    navigator.serviceWorker.register('./sw.js')
+      .then(reg => console.log('Service Worker registrado:', reg.scope))
+      .catch(err => console.error('Erro no Service Worker:', err));
+  });
+}
+</script>
+
+
+
+</body>
+</html>
